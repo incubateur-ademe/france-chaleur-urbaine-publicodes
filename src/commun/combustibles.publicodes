@@ -156,16 +156,28 @@ combustibles:
           unité: €TTC/an
 
         consommation collectif option base:
-          formule: combustibles . électricité . part variable option base
+          produit: 
+            - somme:  
+              - combustibles . électricité . tarifs . option base . prix du kWh
+              - combustibles . électricité . taxes . Part Variable x Accise sur l'électricité PME
+            - (1 + combustibles . électricité . taxes . Part Variable x TVA)
           unité: €TTC/kWh
 
         consommation collectif HP:
-          formule: combustibles . électricité . part variable heure pleine
-          unité: €TTC/kWh
+          produit: 
+            - somme:  
+              - combustibles . électricité . tarifs . option heures creuses . prix du kWh HP
+              - combustibles . électricité . taxes . Part Variable x Accise sur l'électricité PME
+            - (1 + combustibles . électricité . taxes . Part Variable x TVA)
+          unité: €TTC/kWh          
 
         consommation collectif HC:
-          formule: combustibles . électricité . part variable heure creuse
-          unité: €TTC/kWh
+          produit: 
+            - somme:  
+              - combustibles . électricité . tarifs . option heures creuses . prix du kWh HC
+              - combustibles . électricité . taxes . Part Variable x Accise sur l'électricité PME
+            - (1 + combustibles . électricité . taxes . Part Variable x TVA)
+          unité: €TTC/kWh   
 
         consommation collectif:
           # Ceci n'existe pas dans le fichier de base mais permet de ne pas répéter la variation trop de fois
@@ -436,27 +448,6 @@ combustibles:
               unité: €/an
               note: "Source : ELCIMAI + TRV électricité au 01/02/2024 (CRE, délibération n°2024-05 du 18/01/2024, annexe B) — https://www.cre.fr/consommateurs/comprendre-les-tarifs-reglementes-de-vente-delectricite-trve.html"
 
-        part variable option base:
-          par défaut:
-            somme:
-              - combustibles . électricité . tarifs . option base . prix du kWh * ( 1 + combustibles . électricité . taxes . Part Variable x TVA )
-              - combustibles . électricité . taxes . Part Variable x Accise sur l'électricité ex TIPCSE CSPE
-          unité: €/kWh
-
-        part variable heure pleine:
-          par défaut:
-            somme:
-              - combustibles . électricité . tarifs . option heures creuses . prix du kWh HP * ( 1 + combustibles . électricité . taxes . Part Variable x TVA )
-              - combustibles . électricité . taxes . Part Variable x Accise sur l'électricité ex TIPCSE CSPE
-          unité: €/kWh
-
-        part variable heure creuse:
-          par défaut:
-            somme:
-              - combustibles . électricité . tarifs . option heures creuses . prix du kWh HC * ( 1 + combustibles . électricité . taxes . Part Variable x TVA )
-              - combustibles . électricité . taxes . Part Variable x Accise sur l'électricité ex TIPCSE CSPE
-          unité: €/kWh
-
         abonnement part fixe individuel:
           par défaut: combustibles . électricité . tarifs . abonnement annuel individuel * ( 1 + combustibles . électricité . taxes . Part Fixe x TVA )
           unité: €/an
@@ -537,19 +528,17 @@ combustibles:
               par défaut: 20%
               unité: '%'
               note: "Taux de TVA normal sur l'abonnement, en vigueur au 01/08/2025 (20 %)"
-            Part Variable x Accise sur l'électricité ex TIPCSE CSPE:
-              par défaut: 0.02998€/kWh
-              note: "Source : accise sur l'électricité (ex-TICFE/CSPE) pour les ménages, en vigueur au 01/08/2025 — 29,98 €/MWh — https://www.impots.gouv.fr/actualite/consommation-denergie-tarifs-normaux-des-accises-en-2025"
-            Part Variable x Accise sur l'électricité ménages:
-              par défaut: 0.02998€/kWh
-              note: "Source : accise sur l'électricité (ex-TICFE/CSPE) pour les ménages, en vigueur au 01/08/2025 — 29,98 €/MWh — https://www.impots.gouv.fr/actualite/consommation-denergie-tarifs-normaux-des-accises-en-2025"
-            Part Variable x Accise sur l'électricité ex TIPCSE CSPE PME:
-              par défaut: 0.02579€/kWh
-              note: "Source : accise sur l'électricité (ex-TICFE/CSPE) pour les PME, en vigueur au 01/08/2025 — 25,79 €/MWh — https://www.impots.gouv.fr/actualite/consommation-denergie-tarifs-normaux-des-accises-en-2025"
             Part Variable x TVA:
               par défaut: 20%
               unité: '%'
               note: "Taux normal de TVA (20 %)"
+            Part Variable x Accise sur l'électricité ménages:
+              par défaut: 0.02998€/kWh
+              note: "Source : accise sur l'électricité (ex-TICFE/CSPE) pour les ménages, en vigueur au 01/08/2025 — 29,98 €/MWh — https://www.impots.gouv.fr/actualite/consommation-denergie-tarifs-normaux-des-accises-en-2025"
+            Part Variable x Accise sur l'électricité PME:
+              par défaut: 0.02579€/kWh
+              note: "Source : accise sur l'électricité (ex-TICFE/CSPE) pour les PME, en vigueur au 01/08/2025 — 25,79 €/MWh — https://www.impots.gouv.fr/actualite/consommation-denergie-tarifs-normaux-des-accises-en-2025"
+
 
     réseau de chaleur:
       avec:
