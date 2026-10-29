@@ -9,14 +9,14 @@ combustibles:
         taxes:
           avec:
             TICGN:
-              par défaut: 0.01637
+              par défaut: 0.01644
               unité: €/kWh
-              note: "Source : accise sur les gaz naturels (ex-TICGN), tarif normal 2024 — 16,37 €/MWh — https://www.impots.gouv.fr/accises-sur-les-energies-consommateurs-denergie"
+              note: "Source : moyenne pondérée mensuelle des deux accises sur les gaz naturels (ex-TICGN) — 16,44 €/MWh — https://www.impots.gouv.fr/actualite/consommation-denergie-tarifs-normaux-des-accises-en-2025"
 
             CTA:
-              par défaut: 43.51
+              par défaut: 46.01
               unité: €/an
-              note: "Contribution tarifaire d'acheminement (CTA) — millésime 2024 à confirmer"
+              note: "Contribution tarifaire d'acheminement (CTA) — Prix repère de vente de gaz de la CRE - Novembre 2025, segment tarifaire T2"
 
             TVA part variable:
               par défaut: 20
@@ -24,9 +24,9 @@ combustibles:
               note: "Taux normal de TVA (20 %)"
 
             TVA part fixe:
-              par défaut: 5.5
+              par défaut: 20
               unité: '%'
-              note: "Taux réduit de TVA sur l'abonnement, en vigueur en 2024 (5,5 %)"
+              note: "Taux normal de TVA (20%) appliqué à partir du 1er août 2025 - Prix repère de vente de gaz de la CRE - Novembre 2025"
 
         abonnement individuel:
           valeur: combustibles . gaz . abonnement part fixe individuel
@@ -61,11 +61,11 @@ combustibles:
           unité: €/an
           avec:
             coûts commerciaux hors CEE HT:
-              par défaut: 79
+              par défaut: 43
               unité: €/an
 
             coût distribution HT:
-              par défaut: 139
+              par défaut: 175
               unité: €/an
 
         abonnement part fixe collectif ou tertiaire:
@@ -90,22 +90,22 @@ combustibles:
                   - combustibles . gaz . taxes . TICGN
               - 1 + combustibles . gaz . taxes . TVA part variable
           unité: €/kWh
-          note: "Source : Prix repère de vente de gaz (CRE) — https://www.cre.fr/consommateurs/prix-reperes-et-references/prix-repere-de-vente-de-gaz-naturel-a-destination-des-clients-residentiels.html"
+          note: "Source : Prix repère de vente de gaz (CRE) en 2025 — https://www.cre.fr/consommateurs/prix-reperes-et-references/prix-repere-de-vente-de-gaz-naturel-a-destination-des-clients-residentiels.html"
 
         coût de la molécule HT:
-          par défaut: 0.043
+          par défaut: 0.0394
           unité: €/kWh
 
         coût de transport HT:
-          par défaut: 0.00977
+          par défaut: 0.0124
           unité: €/kWh
 
         coût distribution HT:
-          par défaut: 0.00893
+          par défaut: 0.01208
           unité: €/kWh
 
         coût des CEE HT:
-          par défaut: 0.00585
+          par défaut: 0.01433
           unité: €/kWh
 
     électricité:
@@ -170,9 +170,9 @@ combustibles:
             option base:
               avec:
                 prix du kWh:
-                  valeur: 0.1708
+                  valeur: 0.1340
                   unité: €HT/kWh
-                  note: "Source : ELCIMAI + TRV électricité au 01/02/2024 (CRE, délibération n°2024-05 du 18/01/2024, annexe B) — https://www.cre.fr/consommateurs/comprendre-les-tarifs-reglementes-de-vente-delectricite-trve.html"
+                  note: "Source : moyenne pondérée mensuelle - TRV électricité 2025 — https://www.cre.fr/consommateurs/comprendre-les-tarifs-reglementes-de-vente-delectricite-trve.html"
             option heures creuses:
               avec:
                 part de la consommation en HP:
@@ -184,27 +184,27 @@ combustibles:
                   unité: '%'
                   note: 'Source : AMORCE 2024'
                 prix du kWh HP:
-                  valeur: 0.2040
+                  valeur: 0.1451
                   unité: €HT/kWh
-                  note: "Source : ELCIMAI + TRV électricité au 01/02/2024 (CRE, délibération n°2024-05 du 18/01/2024, annexe B) — https://www.cre.fr/consommateurs/comprendre-les-tarifs-reglementes-de-vente-delectricite-trve.html"
+                  note: "Source : moyenne pondérée mensuelle - TRV électricité 2025 — https://www.cre.fr/consommateurs/comprendre-les-tarifs-reglementes-de-vente-delectricite-trve.html"
                 prix du kWh HC:
-                  valeur: 0.1513
+                  valeur: 0.1076
                   unité: €HT/kWh
-                  note: "Source : ELCIMAI + TRV électricité au 01/02/2024 (CRE, délibération n°2024-05 du 18/01/2024, annexe B) — https://www.cre.fr/consommateurs/comprendre-les-tarifs-reglementes-de-vente-delectricite-trve.html"
+                  note: "Source : moyenne pondérée mensuelle - TRV électricité 2025 — https://www.cre.fr/consommateurs/comprendre-les-tarifs-reglementes-de-vente-delectricite-trve.html"
             abonnement annuel individuel:
               variations:
                 - si: combustibles . électricité . puissance souscrite individuel <= 3
                   alors:
                     variations:
                       - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 99.88
+                        alors: 103.00
                       - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
                         alors: 99.88
                 - si: combustibles . électricité . puissance souscrite individuel <= 6
                   alors:
                     variations:
                       - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 31.84
+                        alors: 134.00
                       - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
                         alors: 69.52
                 - si: combustibles . électricité . puissance souscrite individuel <= 9
@@ -343,6 +343,7 @@ combustibles:
               unité: €/an
               note: "Source : ELCIMAI + TRV électricité au 01/02/2024 (CRE, délibération n°2024-05 du 18/01/2024, annexe B) — https://www.cre.fr/consommateurs/comprendre-les-tarifs-reglementes-de-vente-delectricite-trve.html"
             abonnement annuel collectif:
+
               # C'est ici en fait le surcout à l'abonnement annuel
               variations:
                 - si: combustibles . électricité . puissance souscrite collectif <= 6
@@ -521,12 +522,15 @@ combustibles:
         taxes:
           avec:
             Part Fixe x TVA:
-              par défaut: 5.5%
+              par défaut: 20%
               unité: '%'
-              note: "Taux réduit de TVA sur l'abonnement, en vigueur en 2024 (5,5 %)"
+              note: "Taux de TVA normal sur l'abonnement, en vigueur au 01/08/2025 (20 %)"
             Part Variable x Accise sur l'électricité ex TIPCSE CSPE:
-              par défaut: 0.021€/kWh
-              note: "Source : accise sur l'électricité (ex-TICFE/CSPE), tarif ménages au 01/02/2024 — 21 €/MWh — https://www.impots.gouv.fr/accises-sur-les-energies-consommateurs-denergie"
+              par défaut: 0.02998€/kWh
+              note: "Source : accise sur l'électricité (ex-TICFE/CSPE) pour les ménages, en vigueur au 01/08/2025 — 29,98 €/MWh — https://www.impots.gouv.fr/actualite/consommation-denergie-tarifs-normaux-des-accises-en-2025"
+            Part Variable x Accise sur l'électricité ex TIPCSE CSPE PME:
+              par défaut: 0.02579€/kWh
+              note: "Source : accise sur l'électricité (ex-TICFE/CSPE) pour les PME, en vigueur au 01/08/2025 — 25,79 €/MWh — https://www.impots.gouv.fr/actualite/consommation-denergie-tarifs-normaux-des-accises-en-2025"
             Part Variable x TVA:
               par défaut: 20%
               unité: '%'
@@ -606,10 +610,10 @@ combustibles:
             produit:
               - variations:
                   - si: type de conditionnement = 'Conditionné en sac'
-                    alors: 330
-                  - sinon: 365
+                    alors: 324
+                  - sinon: 324
               - 1 + TVA
-          note: "Source : CEEB 2024 (Centre d'études de l'économie du bois, enquête trimestrielle sur les prix des combustibles bois) — http://www.ceebois.fr/ — relais officiel annuel : SDES, Bilan énergétique de la France, « Le prix du bois » https://www.statistiques.developpement-durable.gouv.fr/edition-numerique/bilan-energetique/fr/"
+          note: "Source : CEEB 2025 (Centre d'études de l'économie du bois, enquête trimestrielle sur les prix des combustibles bois) — http://www.ceebois.fr/ — relais officiel annuel : SDES, Bilan énergétique de la France, « Le prix du bois » https://www.statistiques.developpement-durable.gouv.fr/edition-numerique/bilan-energetique/fr/"
           unité: €TTC/tonne
         TVA:
           par défaut: 10
@@ -627,11 +631,12 @@ combustibles:
               - produit:
                   - variations:
                       - si: bâtiment . type = 'résidentiel'
-                        alors: 0.84
-                      - sinon: 0.80
+                        alors: 0.79
+                      - sinon: 0.72
                   - 1 + TVA
               - TICPE
           unité: €TTC/L
+          note: "Source : Ministère de la Transition écologique, moyenne 2025 : https://www.ecologie.gouv.fr/politiques-publiques/prix-produits-petroliers"
         TVA:
           par défaut: 20
           unité: '%'
