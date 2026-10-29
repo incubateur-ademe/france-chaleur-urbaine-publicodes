@@ -366,8 +366,8 @@ combustibles:
                         alors: 3931.22
               unité: €/an
               note: "Source : ELCIMAI + TRV électricité au 01/02/2024 (CRE, délibération n°2024-05 du 18/01/2024, annexe B) — https://www.cre.fr/consommateurs/comprendre-les-tarifs-reglementes-de-vente-delectricite-trve.html"
+            
             abonnement annuel collectif:
-
               # C'est ici en fait le surcout à l'abonnement annuel
               variations:
                 - si: combustibles . électricité . puissance souscrite collectif <= 6
@@ -447,7 +447,33 @@ combustibles:
                   alors: 3927.22
               unité: €/an
               note: "Source : ELCIMAI + TRV électricité au 01/02/2024 (CRE, délibération n°2024-05 du 18/01/2024, annexe B) — https://www.cre.fr/consommateurs/comprendre-les-tarifs-reglementes-de-vente-delectricite-trve.html"
-
+            
+        abonnement collectif test:
+          produit:
+            - somme:
+                - prime annuelle HT
+                - CTA
+            - ( 1 + taxes . Part Fixe x TVA)
+          unité: '€HTVA/an'
+          avec:
+            prime annuelle HT:
+              produit:
+                - Tarif jaune . prime fixe annuelle
+                - puissance souscrite collectif
+              unité: '€HTT/an'
+            part fixe TURPE :
+              somme:
+                - taxes . TURPE . composante gestion
+                - taxes . TURPE . composante comptage
+                - produit :
+                  - taxes . TURPE . part fixe composante annuelle de soutirage
+                  - puissance souscrite collectif
+            CTA:
+              produit:
+                - taxes . CTA
+                - part fixe TURPE
+              unité: '€/an'
+            
         abonnement part fixe individuel:
           par défaut: combustibles . électricité . tarifs . abonnement annuel individuel * ( 1 + combustibles . électricité . taxes . Part Fixe x TVA )
           unité: €/an
@@ -533,11 +559,46 @@ combustibles:
               unité: '%'
               note: "Taux normal de TVA (20 %)"
             Part Variable x Accise sur l'électricité ménages:
-              par défaut: 0.02998€/kWh
+              par défaut: 0.02998
+              unité: '€/kWh'
               note: "Source : accise sur l'électricité (ex-TICFE/CSPE) pour les ménages, en vigueur au 01/08/2025 — 29,98 €/MWh — https://www.impots.gouv.fr/actualite/consommation-denergie-tarifs-normaux-des-accises-en-2025"
             Part Variable x Accise sur l'électricité PME:
-              par défaut: 0.02579€/kWh
+              par défaut: 0.02579
+              unité : '€/kWh'
               note: "Source : accise sur l'électricité (ex-TICFE/CSPE) pour les PME, en vigueur au 01/08/2025 — 25,79 €/MWh — https://www.impots.gouv.fr/actualite/consommation-denergie-tarifs-normaux-des-accises-en-2025"
+            TURPE:
+              avec:
+                composante gestion:
+                  valeur: 217
+                  unité: '€HT/an'
+                composante comptage:
+                  valeur: 282
+                  unité: '€HT/an'
+                part fixe composante annuelle de soutirage:
+                  valeur: 17.61
+                  unité: '€HT/kVA/an'
+              note: "source : TURPE 7 Aout 2025, BT > 36 kW courte utilisation "
+            CTA: 
+              valeur: 21.93 / 100
+              unité: '%'
+
+        Tarif jaune:
+          avec:
+            prime fixe annuelle:
+              valeur: 28.4
+              unité: '€HTT/kVA/an'
+            prix heure pleine ete:
+              valeur: 0.0891
+              unité: '€HTT/kWh'
+            prix heure creuse ete:
+              valeur: 0.0710
+              unité: '€HTT/kWh'
+            prix heure pleine hiver:
+              valeur: 0.198
+              unité: '€HTT/kWh'
+            prix heure creuse hiver:
+              valeur: 0.117
+              unité: '€HTT/kWh'
 
 
     réseau de chaleur:
