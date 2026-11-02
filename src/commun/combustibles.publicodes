@@ -177,7 +177,7 @@ combustibles:
               - combustibles . électricité . tarifs . option heures creuses . prix du kWh HC
               - combustibles . électricité . taxes . Part Variable x Accise sur l'électricité PME
             - (1 + combustibles . électricité . taxes . Part Variable x TVA)
-          unité: €TTC/kWh   
+          unité: €TTC/kWh
 
         consommation collectif:
           # Ceci n'existe pas dans le fichier de base mais permet de ne pas répéter la variation trop de fois
@@ -235,16 +235,16 @@ combustibles:
                   alors:
                     variations:
                       - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 62.20
+                        alors: 167
                       - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
                         alors: 69.52
                 - si: combustibles . électricité . puissance souscrite individuel <= 12
                   alors:
                     variations:
                       - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 93.28
+                        alors: 202
                       - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 101.56
+                        alors: 233
                 - si: combustibles . électricité . puissance souscrite individuel <= 15
                   alors:
                     variations:
@@ -367,6 +367,101 @@ combustibles:
               unité: €/an
               note: "Source : ELCIMAI + TRV électricité au 01/02/2024 (CRE, délibération n°2024-05 du 18/01/2024, annexe B) — https://www.cre.fr/consommateurs/comprendre-les-tarifs-reglementes-de-vente-delectricite-trve.html"
             
+            surcout abonnement individuel TEST: 
+              #a sortir de la ligne tarif quand terminé
+              variations:
+                - si: combustibles . électricité . puissance souscrite individuel <= 3
+                  alors:
+                    variations:
+                      - si: combustibles . électricité . option tarifaire = 'Option base'
+                        alors: TRV base part fixe . tranche 6 kW - TRV base part fixe . tranche 3 kW
+                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
+                        alors: TRV heure pleine heure creuse part fixe . tranche 6 kW - TRV base part fixe . tranche 3 kW
+                - si: combustibles . électricité . puissance souscrite individuel <= 6
+                  alors:
+                    variations:
+                      - si: combustibles . électricité . option tarifaire = 'Option base'
+                        alors: TRV base part fixe . tranche 9 kW - TRV base part fixe . tranche 3 kW
+                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
+                        alors: TRV heure pleine heure creuse part fixe . tranche 9 kW - TRV base part fixe . tranche 3 kW
+                - si: combustibles . électricité . puissance souscrite individuel <= 9
+                  alors:
+                    variations:
+                      - si: combustibles . électricité . option tarifaire = 'Option base'
+                        alors: TRV base part fixe . tranche 12 kW - TRV base part fixe . tranche 3 kW
+                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
+                        alors: TRV heure pleine heure creuse part fixe . tranche 12 kW - TRV base part fixe . tranche 3 kW
+                - si: combustibles . électricité . puissance souscrite individuel <= 12
+                  alors:
+                    variations:
+                      - si: combustibles . électricité . option tarifaire = 'Option base'
+                        alors: TRV base part fixe . tranche 15 kW - TRV base part fixe . tranche 3 kW
+                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
+                        alors: TRV heure pleine heure creuse part fixe . tranche 15 kW - TRV base part fixe . tranche 3 kW
+                - si: combustibles . électricité . puissance souscrite individuel <= 15
+                  alors:
+                    variations:
+                      - si: combustibles . électricité . option tarifaire = 'Option base'
+                        alors: TRV base part fixe . tranche 15 kW - TRV base part fixe . tranche 3 kW
+                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
+                        alors: TRV heure pleine heure creuse part fixe . tranche 18 kW - TRV base part fixe . tranche 3 kW
+                - si: combustibles . électricité . puissance souscrite individuel <= 18
+                  alors: TRV heure pleine heure creuse part fixe . tranche 18 kW - TRV base part fixe . tranche 3 kW
+                - si: combustibles . électricité . puissance souscrite individuel <= 24
+                  alors: TRV heure pleine heure creuse part fixe . tranche 24 kW - TRV base part fixe . tranche 3 kW
+                - si: combustibles . électricité . puissance souscrite individuel <= 30
+                  alors: TRV heure pleine heure creuse part fixe . tranche 30 kW - TRV base part fixe . tranche 3 kW
+                - si: combustibles . électricité . puissance souscrite individuel <= 36
+                  alors: TRV heure pleine heure creuse part fixe . tranche 36 kW - TRV base part fixe . tranche 3 kW
+
+            TRV base part fixe:
+              avec:
+                tranche 3 kW:
+                  valeur: 103
+                  unité : '€HTT/an'
+                tranche 6 kW:
+                  valeur: 134
+                  unité : '€HTT/an'
+                tranche 9 kW:
+                  valeur: 167
+                  unité : '€HTT/an'                 
+                tranche 12 kW:
+                  valeur: 202
+                  unité : '€HTT/an'                 
+                tranche 15 kW:
+                  valeur: 233
+                  unité : '€HTT/an'
+              note: 'TEST'
+            
+            TRV heure pleine heure creuse part fixe:
+              avec:
+                tranche 6 kW:
+                  valeur: 137
+                  unité : '€HTT/an'
+                tranche 9 kW:
+                  valeur: 173
+                  unité : '€HTT/an'                 
+                tranche 12 kW:
+                  valeur: 207
+                  unité : '€HTT/an'                 
+                tranche 15 kW:
+                  valeur: 238
+                  unité : '€HTT/an'
+                tranche 18 kW:
+                  valeur: 271
+                  unité : '€HTT/an'
+                tranche 24 kW:
+                  valeur: 341
+                  unité : '€HTT/an'                 
+                tranche 30 kW:
+                  valeur: 402
+                  unité : '€HTT/an'                 
+                tranche 36 kW:
+                  valeur: 466
+                  unité : '€HTT/an'
+              note: 'TEST'
+
+
             abonnement annuel collectif:
               # C'est ici en fait le surcout à l'abonnement annuel
               variations:
@@ -449,34 +544,122 @@ combustibles:
               note: "Source : ELCIMAI + TRV électricité au 01/02/2024 (CRE, délibération n°2024-05 du 18/01/2024, annexe B) — https://www.cre.fr/consommateurs/comprendre-les-tarifs-reglementes-de-vente-delectricite-trve.html"
             
         abonnement collectif test:
-          produit:
-            - somme:
-                - prime annuelle HT
-                - CTA
-            - ( 1 + taxes . Part Fixe x TVA)
-          unité: '€HTVA/an'
-          avec:
-            prime annuelle HT:
-              produit:
-                - Tarif jaune . prime fixe annuelle
-                - puissance souscrite collectif
-              unité: '€HTT/an'
-            part fixe TURPE :
-              somme:
-                - taxes . TURPE . composante gestion
-                - taxes . TURPE . composante comptage
-                - produit :
-                  - taxes . TURPE . part fixe composante annuelle de soutirage
-                  - puissance souscrite collectif
-            CTA:
-              produit:
-                - taxes . CTA
-                - part fixe TURPE
-              unité: '€/an'
-            
+          variations:
+            - si: puissance souscrite collectif > 36
+              alors:
+                produit:
+                  - somme:
+                      - prime annuelle HT
+                      - CTA
+                  - ( 1 + taxes . Part Fixe x TVA)
+                unité: '€HTVA/an'
+                avec:
+                  prime annuelle HT:
+                    produit:
+                      - Tarif jaune . prime fixe annuelle
+                      - puissance souscrite collectif
+                    unité: '€HTT/an'
+                  part fixe TURPE :
+                    somme:
+                      - taxes . TURPE . composante gestion
+                      - taxes . TURPE . composante comptage
+                      - produit :
+                        - taxes . TURPE . part fixe composante annuelle de soutirage
+                        - puissance souscrite collectif
+                  CTA:
+                    produit:
+                      - taxes . CTA
+                      - part fixe TURPE
+                    unité: '€/an'
+            - si : combustibles . électricité . puissance souscrite collectif <= 36
+              alors:
+                variations:
+                  - si: combustibles . électricité . puissance souscrite collectif <= 3
+                    alors: tarifs . TRV heure pleine heure creuse part fixe . tranche 6 kW - tarifs . TRV base part fixe . tranche 3 kW
+                  - si: combustibles . électricité . puissance souscrite collectif <= 6
+                    alors: tarifs . TRV heure pleine heure creuse part fixe . tranche 9 kW - tarifs . TRV base part fixe . tranche 3 kW
+                  - si: combustibles . électricité . puissance souscrite collectif <= 9
+                    alors: tarifs . TRV heure pleine heure creuse part fixe . tranche 12 kW - tarifs . TRV base part fixe . tranche 3 kW
+                  - si: combustibles . électricité . puissance souscrite collectif <= 12
+                    alors: tarifs . TRV heure pleine heure creuse part fixe . tranche 15 kW - tarifs . TRV base part fixe . tranche 3 kW
+                  - si: combustibles . électricité . puissance souscrite collectif <= 15
+                    alors: tarifs . TRV heure pleine heure creuse part fixe . tranche 18 kW - tarifs . TRV base part fixe . tranche 3 kW
+                  - si: combustibles . électricité . puissance souscrite collectif <= 18
+                    alors: tarifs . TRV heure pleine heure creuse part fixe . tranche 18 kW - tarifs . TRV base part fixe . tranche 3 kW
+                  - si: combustibles . électricité . puissance souscrite collectif <= 24
+                    alors: tarifs . TRV heure pleine heure creuse part fixe . tranche 24 kW - tarifs . TRV base part fixe . tranche 3 kW
+                  - si: combustibles . électricité . puissance souscrite collectif <= 30
+                    alors: tarifs . TRV heure pleine heure creuse part fixe . tranche 30 kW - tarifs . TRV base part fixe . tranche 3 kW
+                  - si: combustibles . électricité . puissance souscrite collectif <= 36
+                    alors: tarifs . TRV heure pleine heure creuse part fixe . tranche 36 kW - tarifs . TRV base part fixe . tranche 3 kW
+ 
+        tarif collectif:
+          avec :
+            ECS:
+              variations:
+                - si: bâtiment . type = "résidentiel"
+                  alors: 
+                    somme:
+                      - Tarif jaune . repartition . résidentiel collectif . ECS HPH * Tarif jaune . prix heure pleine hiver
+                      - Tarif jaune . repartition . résidentiel collectif . ECS HCH * Tarif jaune . prix heure creuse hiver
+                      - Tarif jaune . repartition . résidentiel collectif . ECS HPE * Tarif jaune . prix heure pleine ete
+                      - Tarif jaune . repartition . résidentiel collectif . ECS HCE * Tarif jaune . prix heure creuse ete
+                - si: bâtiment . type = "Bureaux"
+                  alors: 
+                    somme:
+                      - Tarif jaune . repartition . Bureaux . ECS HPH * Tarif jaune . prix heure pleine hiver
+                      - Tarif jaune . repartition . Bureaux . ECS HCH * Tarif jaune . prix heure creuse hiver
+                      - Tarif jaune . repartition . Bureaux . ECS HPE * Tarif jaune . prix heure pleine ete
+                      - Tarif jaune . repartition . Bureaux . ECS HCE * Tarif jaune . prix heure creuse ete
+                - sinon:
+                    somme:
+                      - Tarif jaune . repartition . Bureaux . ECS HPH * Tarif jaune . prix heure pleine hiver
+                      - Tarif jaune . repartition . Bureaux . ECS HCH * Tarif jaune . prix heure creuse hiver
+                      - Tarif jaune . repartition . Bureaux . ECS HPE * Tarif jaune . prix heure pleine ete
+                      - Tarif jaune . repartition . Bureaux . ECS HCE * Tarif jaune . prix heure creuse ete
+            chauffage :
+              variations:
+                - si: bâtiment . type = "résidentiel"
+                  alors: 
+                    somme:
+                      - Tarif jaune . repartition . résidentiel collectif . chauffage HPH * Tarif jaune . prix heure pleine hiver
+                      - Tarif jaune . repartition . résidentiel collectif . chauffage HCH * Tarif jaune . prix heure creuse hiver
+                      - Tarif jaune . repartition . résidentiel collectif . chauffage HPE * Tarif jaune . prix heure pleine ete
+                      - Tarif jaune . repartition . résidentiel collectif . chauffage HCE * Tarif jaune . prix heure creuse ete
+                - si: bâtiment . type = "Bureaux"
+                  alors: 
+                    somme:
+                      - Tarif jaune . repartition . Bureaux . chauffage HPH * Tarif jaune . prix heure pleine hiver
+                      - Tarif jaune . repartition . Bureaux . chauffage HCH * Tarif jaune . prix heure creuse hiver
+                      - Tarif jaune . repartition . Bureaux . chauffage HPE * Tarif jaune . prix heure pleine ete
+                      - Tarif jaune . repartition . Bureaux . chauffage HCE * Tarif jaune . prix heure creuse ete
+                - sinon:
+                    somme:
+                      - Tarif jaune . repartition . Bureaux . chauffage HPH * Tarif jaune . prix heure pleine hiver
+                      - Tarif jaune . repartition . Bureaux . chauffage HCH * Tarif jaune . prix heure creuse hiver
+                      - Tarif jaune . repartition . Bureaux . chauffage HPE * Tarif jaune . prix heure pleine ete
+                      - Tarif jaune . repartition . Bureaux . chauffage HCE * Tarif jaune . prix heure creuse ete
+            froid :
+              variations:
+                - si: bâtiment . type = "résidentiel"
+                  alors: 
+                    somme:
+                      - Tarif jaune . repartition . résidentiel collectif . froid HPE * Tarif jaune . prix heure pleine ete
+                      - Tarif jaune . repartition . résidentiel collectif . froid HCE * Tarif jaune . prix heure creuse ete
+                - si: bâtiment . type = "Bureaux"
+                  alors: 
+                    somme:
+                      - Tarif jaune . repartition . Bureaux . froid HPE * Tarif jaune . prix heure pleine ete
+                      - Tarif jaune . repartition . Bureaux . froid HCE * Tarif jaune . prix heure creuse ete
+                - sinon:
+                    somme:
+                      - Tarif jaune . repartition . autres . froid HPE * Tarif jaune . prix heure pleine ete
+                      - Tarif jaune . repartition . autres . froid HCE * Tarif jaune . prix heure creuse ete
+          
         abonnement part fixe individuel:
           par défaut: combustibles . électricité . tarifs . abonnement annuel individuel * ( 1 + combustibles . électricité . taxes . Part Fixe x TVA )
           unité: €/an
+          note : "TEST - supprimer la TVA ici"
 
         puissance souscrite individuel:
           par défaut: 9
@@ -486,6 +669,7 @@ combustibles:
         abonnement part fixe collectif:
           par défaut: combustibles . électricité . tarifs . abonnement annuel collectif * ( 1 + combustibles . électricité . taxes . Part Fixe x TVA )
           unité: €/an
+          note : "TEST - supprimer la TVA ici"
 
         puissance souscrite collectif:
           unité: kVA
@@ -547,6 +731,23 @@ combustibles:
             - "'Option base'"
             - "'Heure pleine/Heure creuse'"
           par défaut: "'Option base'"
+      
+        option tarifaire TEST:
+          avec:
+            Option base:
+              applicable si: puissance souscrite individuel <= 15
+            Heure pleine Heure creuse:
+              valeur : oui
+          une possibilité:
+              - Option base
+              - Heure pleine Heure creuse
+          variations:
+            - si: puissance souscrite individuel <= 15
+              alors: "'Option base'"
+            - sinon: "'Heure pleine Heure creuse'"
+
+          
+        #puissance souscrite individuel
 
         taxes:
           avec:
@@ -599,6 +800,76 @@ combustibles:
             prix heure creuse hiver:
               valeur: 0.117
               unité: '€HTT/kWh'
+            repartition:
+              avec:
+                Bureaux:
+                  avec:
+                    chauffage HPH:
+                      valeur: 60 / 100
+                    chauffage HCH:
+                      valeur: 40 / 100
+                    chauffage HPE:
+                      valeur: 0 / 100
+                    chauffage HCE:
+                      valeur: 0 / 100
+                    ECS HPH:
+                      valeur: 00 / 100
+                    ECS HCH:
+                      valeur: 50 / 100
+                    ECS HPE:
+                      valeur: 0 / 100
+                    ECS HCE:
+                      valeur: 50 / 100  
+                    froid HPE:
+                      valeur: 70 / 100
+                    froid HCE:
+                      valeur: 30 / 100                                     
+                résidentiel collectif:
+                  avec:
+                    chauffage HPH:
+                      valeur: 60 / 100
+                    chauffage HCH:
+                      valeur: 40 / 100
+                    chauffage HPE:
+                      valeur: 0 / 100
+                    chauffage HCE:
+                      valeur: 0 / 100
+                    ECS HPH:
+                      valeur: 0 / 100
+                    ECS HCH:
+                      valeur: 50 / 100
+                    ECS HPE:
+                      valeur: 0 / 100
+                    ECS HCE:
+                      valeur: 50 / 100
+                    froid HPE:
+                      valeur: 70 / 100
+                    froid HCE:
+                      valeur: 30 / 100                        
+                      note: "uniquement > 36 kVA"
+                autres:
+                  avec:
+                    chauffage HPH:
+                      valeur: 40 / 100
+                    chauffage HCH:
+                      valeur: 30 / 100
+                    chauffage HPE:
+                      valeur: 20 / 100
+                    chauffage HCE:
+                      valeur: 10 / 100
+                    ECS HPH:
+                      valeur: 0 / 100
+                    ECS HCH:
+                      valeur: 50 / 100
+                    ECS HPE:
+                      valeur: 0 / 100
+                    ECS HCE:
+                      valeur: 50 / 100
+                    froid HPE:
+                      valeur: 70 / 100
+                    froid HCE:
+                      valeur: 30 / 100                         
+                      note: "uniquement > 36 kVA"                    
 
 
     réseau de chaleur:
