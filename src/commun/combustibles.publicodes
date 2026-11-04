@@ -215,160 +215,10 @@ combustibles:
                   valeur: 0.1076
                   unité: €HT/kWh
                   note: "Source : moyenne pondérée mensuelle - TRV électricité 2025 — https://www.cre.fr/consommateurs/comprendre-les-tarifs-reglementes-de-vente-delectricite-trve.html"
-            abonnement annuel individuel:
-              variations:
-                - si: combustibles . électricité . puissance souscrite individuel <= 3
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 103.00
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 99.88
-                - si: combustibles . électricité . puissance souscrite individuel <= 6
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 134.00
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 69.52
-                - si: combustibles . électricité . puissance souscrite individuel <= 9
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 167
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 69.52
-                - si: combustibles . électricité . puissance souscrite individuel <= 12
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 202
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 233
-                - si: combustibles . électricité . puissance souscrite individuel <= 15
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 121.84
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 131.80
-                - si: combustibles . électricité . puissance souscrite individuel <= 18
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 161.78
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 161.78
-                - si: combustibles . électricité . puissance souscrite individuel <= 24
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 225.16
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 225.16
-                - si: combustibles . électricité . puissance souscrite individuel <= 30
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 281.68
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 281.68
-                - si: combustibles . électricité . puissance souscrite individuel <= 36
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 434.68
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 434.68
-                - si: combustibles . électricité . puissance souscrite individuel <= 40
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 1082.64
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 1082.64
-                - si: combustibles . électricité . puissance souscrite individuel <= 50
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 1218.28
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 1218.28
-                - si: combustibles . électricité . puissance souscrite individuel <= 60
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 1353.93
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 1353.93
-                - si: combustibles . électricité . puissance souscrite individuel <= 70
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 1489.58
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 1489.58
-                - si: combustibles . électricité . puissance souscrite individuel <= 80
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 1625.22
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 1625.22
-                - si: combustibles . électricité . puissance souscrite individuel <= 90
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 1760.87
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 1760.87
-                - si: combustibles . électricité . puissance souscrite individuel <= 100
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 1896.52
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 1896.52
-                - si: combustibles . électricité . puissance souscrite individuel <= 125
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 2235.64
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 2235.64
-                - si: combustibles . électricité . puissance souscrite individuel <= 150
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 2574.75
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 2574.75
-                - si: combustibles . électricité . puissance souscrite individuel <= 175
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 2913.87
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 2913.87
-                - si: combustibles . électricité . puissance souscrite individuel <= 200
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 3252.99
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 3252.99
-                - si: combustibles . électricité . puissance souscrite individuel <= 250
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 3931.22
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 3931.22
-              unité: €/an
-              note: "Source : ELCIMAI + TRV électricité au 01/02/2024 (CRE, délibération n°2024-05 du 18/01/2024, annexe B) — https://www.cre.fr/consommateurs/comprendre-les-tarifs-reglementes-de-vente-delectricite-trve.html"
             
-            surcout abonnement individuel TEST: 
+            abonnement annuel individuel : 
               #a sortir de la ligne tarif quand terminé
+              note: "'Il s'agit du surcoût annuel individuel'"
               variations:
                 - si: combustibles . électricité . puissance souscrite individuel <= 3
                   alors:
@@ -431,7 +281,6 @@ combustibles:
                 tranche 15 kW:
                   valeur: 233
                   unité : '€HTT/an'
-              note: 'TEST'
             
             TRV heure pleine heure creuse part fixe:
               avec:
@@ -459,91 +308,8 @@ combustibles:
                 tranche 36 kW:
                   valeur: 466
                   unité : '€HTT/an'
-              note: 'TEST'
-
-
-            abonnement annuel collectif:
-              # C'est ici en fait le surcout à l'abonnement annuel
-              variations:
-                - si: combustibles . électricité . puissance souscrite collectif <= 6
-                  alors: 0
-                - si: combustibles . électricité . puissance souscrite collectif <= 9
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 154.08
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 161.40
-                - si: combustibles . électricité . puissance souscrite collectif <= 12
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 185.16
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 193.44
-                - si: combustibles . électricité . puissance souscrite collectif <= 15
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 213.72
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 223.68
-                - si: combustibles . électricité . puissance souscrite collectif <= 18
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 253.56
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 253.56
-                - si: combustibles . électricité . puissance souscrite collectif <= 24
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 317.04
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 317.04
-                - si: combustibles . électricité . puissance souscrite collectif <= 30
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 373.56
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 373.56
-                - si: combustibles . électricité . puissance souscrite collectif <= 36
-                  alors:
-                    variations:
-                      - si: combustibles . électricité . option tarifaire = 'Option base'
-                        alors: 430.68
-                      - si: combustibles . électricité . option tarifaire = 'Heure pleine/Heure creuse'
-                        alors: 430.68
-                - si: combustibles . électricité . puissance souscrite collectif <= 40
-                  alors: 1078.64
-                - si: combustibles . électricité . puissance souscrite collectif <= 50
-                  alors: 1214.28
-                - si: combustibles . électricité . puissance souscrite collectif <= 60
-                  alors: 1349.93
-                - si: combustibles . électricité . puissance souscrite collectif <= 70
-                  alors: 1485.58
-                - si: combustibles . électricité . puissance souscrite collectif <= 80
-                  alors: 1621.22
-                - si: combustibles . électricité . puissance souscrite collectif <= 90
-                  alors: 1756.87
-                - si: combustibles . électricité . puissance souscrite collectif <= 100
-                  alors: 1892.52
-                - si: combustibles . électricité . puissance souscrite collectif <= 125
-                  alors: 2231.64
-                - si: combustibles . électricité . puissance souscrite collectif <= 150
-                  alors: 2570.75
-                - si: combustibles . électricité . puissance souscrite collectif <= 175
-                  alors: 2909.87
-                - si: combustibles . électricité . puissance souscrite collectif <= 200
-                  alors: 3248.99
-                - si: combustibles . électricité . puissance souscrite collectif <= 250
-                  alors: 3927.22
-              unité: €/an
-              note: "Source : ELCIMAI + TRV électricité au 01/02/2024 (CRE, délibération n°2024-05 du 18/01/2024, annexe B) — https://www.cre.fr/consommateurs/comprendre-les-tarifs-reglementes-de-vente-delectricite-trve.html"
             
-        abonnement collectif test:
+        abonnement annuel collectif:
           variations:
             - si: puissance souscrite collectif > 36
               alors:
@@ -657,9 +423,8 @@ combustibles:
                       - Tarif jaune . repartition . autres . froid HCE * Tarif jaune . prix heure creuse ete
           
         abonnement part fixe individuel:
-          par défaut: combustibles . électricité . tarifs . abonnement annuel individuel * ( 1 + combustibles . électricité . taxes . Part Fixe x TVA )
-          unité: €/an
-          note : "TEST - supprimer la TVA ici"
+          par défaut: combustibles . électricité . tarifs . abonnement annuel individuel
+          unité: €TTC/an
 
         puissance souscrite individuel:
           par défaut: 9
@@ -667,9 +432,8 @@ combustibles:
           note: 'Source : ELCIMAI 2024'
 
         abonnement part fixe collectif:
-          par défaut: combustibles . électricité . tarifs . abonnement annuel collectif * ( 1 + combustibles . électricité . taxes . Part Fixe x TVA )
-          unité: €/an
-          note : "TEST - supprimer la TVA ici"
+          par défaut: combustibles . électricité . abonnement annuel collectif
+          unité: €TTC/an
 
         puissance souscrite collectif:
           unité: kVA
@@ -725,14 +489,8 @@ combustibles:
                   - dimensionnement . puissance chauffage appelée
                   - bâtiment . nombre de logements
                   - dimensionnement . ratios . coefficient de foisonnement chauffage collectif / pac . SCOP mini
-
-        option tarifaire:
-          une possibilité:
-            - "'Option base'"
-            - "'Heure pleine/Heure creuse'"
-          par défaut: "'Option base'"
       
-        option tarifaire TEST:
+        option tarifaire:
           avec:
             Option base:
               applicable si: puissance souscrite individuel <= 15

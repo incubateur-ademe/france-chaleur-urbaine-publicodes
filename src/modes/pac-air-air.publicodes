@@ -396,15 +396,45 @@ PAC air-air coll:
           produit:
             - combustibles . électricité . consommation collectif
             - installation . consommation combustible chaleur
+
+        P1 ECS par mode de chauffage:
+          produit:
+            - combustibles . électricité . tarif collectif . ECS
+            - besoins . ECS par logement
+            - 1 / ratios . SCOP
+          notes : "TEST - non applicable en PAC air/air"
+
+        P1 chauffage:
+          produit:
+            - combustibles . électricité . tarif collectif . chauffage
+            - besoins . chauffage par logement
+            - 1 / ratios . SCOP            
+        
+        P1 froid:
+          produit:
+            - combustibles . électricité . tarif collectif . froid
+            - installation . consommation combustible froid
           unité: €TTC/an
+      
         P1 auxiliaires:
           produit:
             - combustibles . électricité . consommation collectif
             - installation . consommation auxiliaire
           unité: €TTC/an
-        P1 ballon ECS: *couts-p1-ballon-ecs
-        P1 chauffe-eau solaire: *couts-p1-chauffe-eau-solaire
-        P1 froid: *couts-p1-froid
+
+        P1 ballon ECS:
+          applicable si: installation . consommation chauffe-eau électrique >= 0
+          produit:
+            - combustibles . électricité . tarif collectif . ECS
+            - besoins . ECS par logement
+  
+        P1 chauffe-eau solaire:
+          applicable si: installation . appoint chauffe-eau solaire >= 0
+          produit:
+            - combustibles . électricité . tarif collectif . ECS
+            - installation . appoint chauffe-eau solaire
+          unité: €TTC/an
+
         petit entretien P2:
             produit:
               - ratios . petit entretien P2
@@ -440,9 +470,13 @@ PAC air-air coll:
     bilan:
       avec:
         P1abo: coûts . P1 abonnement
-        P1conso: coûts . P1 consommation
+        P1conso: coûts . P1 chauffage
         P1prime: coûts . P1 auxiliaires
-        P1ECS: *bilan-p1ecs
+        P1ECS:
+          le maximum de:
+            - coûts . P1 ballon ECS
+            - coûts . P1 chauffe-eau solaire
+            - coûts . P1 ECS par mode de chauffage
         P1Consofroid: coûts . P1 froid
         P2: coûts . petit entretien P2 par logement tertiaire
         P3: coûts . gros entretien P3 par logement tertiaire
