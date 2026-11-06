@@ -358,8 +358,31 @@ combustibles:
                     alors: tarifs . TRV heure pleine heure creuse part fixe . tranche 30 kW - tarifs . TRV base part fixe . tranche 3 kW
                   - si: combustibles . électricité . puissance souscrite collectif <= 36
                     alors: tarifs . TRV heure pleine heure creuse part fixe . tranche 36 kW - tarifs . TRV base part fixe . tranche 3 kW
- 
+
         tarif collectif:
+          avec:
+            ECS:
+              produit:
+                - somme:
+                  - tarif collectif HTT . ECS
+                  - taxes . Part Variable x Accise sur l'électricité PME
+                - ( 1 + taxes . Part Variable x TVA )
+              unité: €TTC/kWh
+            chauffage:
+              produit:
+                - somme:
+                  - tarif collectif HTT . chauffage
+                  - taxes . Part Variable x Accise sur l'électricité PME
+                - ( 1 + taxes . Part Variable x TVA )
+              unité: €TTC/kWh
+            froid:
+              produit:
+                - somme:
+                  - tarif collectif HTT . froid
+                  - taxes . Part Variable x Accise sur l'électricité PME
+                - ( 1 + taxes . Part Variable x TVA )
+              unité: €TTC/kWh
+        tarif collectif HTT:
           avec :
             ECS:
               variations:
@@ -383,6 +406,7 @@ combustibles:
                       - Tarif jaune . repartition . Bureaux . ECS HCH * Tarif jaune . prix heure creuse hiver
                       - Tarif jaune . repartition . Bureaux . ECS HPE * Tarif jaune . prix heure pleine ete
                       - Tarif jaune . repartition . Bureaux . ECS HCE * Tarif jaune . prix heure creuse ete
+              unité : €HTT/kWh
             chauffage :
               variations:
                 - si: bâtiment . type = "résidentiel"
@@ -405,6 +429,7 @@ combustibles:
                       - Tarif jaune . repartition . Bureaux . chauffage HCH * Tarif jaune . prix heure creuse hiver
                       - Tarif jaune . repartition . Bureaux . chauffage HPE * Tarif jaune . prix heure pleine ete
                       - Tarif jaune . repartition . Bureaux . chauffage HCE * Tarif jaune . prix heure creuse ete
+              unité : €HTT/kWh           
             froid :
               variations:
                 - si: bâtiment . type = "résidentiel"
@@ -421,6 +446,7 @@ combustibles:
                     somme:
                       - Tarif jaune . repartition . autres . froid HPE * Tarif jaune . prix heure pleine ete
                       - Tarif jaune . repartition . autres . froid HCE * Tarif jaune . prix heure creuse ete
+              unité : €HTT/kWh
           
         abonnement part fixe individuel:
           par défaut: combustibles . électricité . tarifs . abonnement annuel individuel
