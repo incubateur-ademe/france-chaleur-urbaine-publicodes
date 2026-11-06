@@ -190,7 +190,7 @@ poêle à granulés:
               alors: réseau de froid . coûts . P1 froid
             - sinon:
                 produit:
-                  - combustibles . électricité . consommation collectif
+                  - combustibles . électricité . tarif collectif . froid
                   - installation . consommation groupe froid
           unité: €TTC/an
         petit entretien P2:

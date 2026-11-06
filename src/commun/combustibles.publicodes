@@ -155,39 +155,6 @@ combustibles:
           formule: combustibles . électricité . abonnement part fixe collectif
           unité: €TTC/an
 
-        consommation collectif option base:
-          produit: 
-            - somme:  
-              - combustibles . électricité . tarifs . option base . prix du kWh
-              - combustibles . électricité . taxes . Part Variable x Accise sur l'électricité PME
-            - (1 + combustibles . électricité . taxes . Part Variable x TVA)
-          unité: €TTC/kWh
-
-        consommation collectif HP:
-          produit: 
-            - somme:  
-              - combustibles . électricité . tarifs . option heures creuses . prix du kWh HP
-              - combustibles . électricité . taxes . Part Variable x Accise sur l'électricité PME
-            - (1 + combustibles . électricité . taxes . Part Variable x TVA)
-          unité: €TTC/kWh          
-
-        consommation collectif HC:
-          produit: 
-            - somme:  
-              - combustibles . électricité . tarifs . option heures creuses . prix du kWh HC
-              - combustibles . électricité . taxes . Part Variable x Accise sur l'électricité PME
-            - (1 + combustibles . électricité . taxes . Part Variable x TVA)
-          unité: €TTC/kWh
-
-        consommation collectif:
-          # Ceci n'existe pas dans le fichier de base mais permet de ne pas répéter la variation trop de fois
-          variations:
-            - si: combustibles . électricité . option tarifaire = 'Option base'
-              alors: combustibles . électricité . consommation collectif option base
-            - sinon:
-                somme:
-                  - combustibles . électricité . consommation collectif HP * combustibles . électricité . tarifs . option heures creuses . part de la consommation en HP
-                  - combustibles . électricité . consommation collectif HC * combustibles . électricité . tarifs . option heures creuses . part de la consommation en HC
 
         tarifs:
           avec:

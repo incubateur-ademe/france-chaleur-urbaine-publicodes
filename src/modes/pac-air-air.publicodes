@@ -191,7 +191,7 @@ PAC air-air indiv:
           unité: €TTC/an
         P1 froid: &couts-p1-froid
           produit:
-            - combustibles . électricité . consommation collectif
+            - combustibles . électricité . consommation individuel
             - installation . consommation combustible froid
           unité: €TTC/an
         petit entretien P2:
@@ -406,7 +406,7 @@ PAC air-air coll:
       
         P1 auxiliaires:
           produit:
-            - combustibles . électricité . consommation collectif
+            - combustibles . électricité . tarif collectif . chauffage
             - installation . consommation auxiliaire
           unité: €TTC/an
 

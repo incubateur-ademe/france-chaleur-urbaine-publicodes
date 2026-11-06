@@ -222,7 +222,7 @@ PAC eau-eau indiv:
               alors: réseau de froid . coûts . P1 froid
             - sinon:
                 produit:
-                  - combustibles . électricité . consommation collectif
+                  - combustibles . électricité . consommation individuel
                   - installation . consommation groupe froid
           unité: €TTC/an
         petit entretien P2:
@@ -523,7 +523,7 @@ PAC eau-eau coll:
 
         P1 consommation:
           produit:
-            - combustibles . électricité . consommation collectif
+            - combustibles . électricité . tarif collectif . chauffage
             - installation . consommation combustible chauffage
           unité: €TTC/an
     
@@ -548,7 +548,7 @@ PAC eau-eau coll:
       
         P1 auxiliaires:
           produit:
-            - combustibles . électricité . consommation collectif
+            - combustibles . électricité . tarif collectif
             - installation . consommation auxiliaire
           unité: €TTC/an
 
