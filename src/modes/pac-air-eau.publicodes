@@ -230,7 +230,7 @@ PAC air-eau indiv:
               alors: réseau de froid . coûts . P1 froid
             - sinon:
                 produit:
-                  - combustibles . électricité . consommation collectif
+                  - combustibles . électricité . consommation individuel
                   - installation . consommation combustible froid
                 unité: €TTC/an
   
@@ -492,7 +492,7 @@ PAC air-eau coll:
 
         P1 auxiliaires:
           produit:
-            - combustibles . électricité . consommation collectif
+            - combustibles . électricité . tarif collectif . chauffage
             - installation . consommation auxiliaire
           unité: €TTC/an
   
@@ -635,7 +635,7 @@ PAC air-eau collective ECS:
       avec:
         total sans installation:
           produit:
-            - combustibles . électricité . consommation collectif
+            - combustibles . électricité . tarif collectif . ECS
             - besoins . ECS par logement / PAC air-eau coll . ratios . SCOP
 
 chauffe-eau thermodynamique:
