@@ -75,6 +75,7 @@ PAC eau-eau indiv:
           toutes ces conditions:
             - ecs . production
             - puissance ECS <= 0
+
         volume du ballon ECS: &inst-volume-du-ballon-ecs
           variations:
             - si:
@@ -103,7 +104,7 @@ PAC eau-eau indiv:
             - sinon: 0
           unité: kWh/an
         consommation combustible chaleur:
-          formule: (besoins . chauffage par logement + besoins . ECS par logement) / ratios . SCOP capteurs horizontaux
+          formule: (besoins . chauffage par logement) / ratios . SCOP capteurs horizontaux
           unité: kWh elec
         consommation combustible froid: &inst-consommation-combustible-froid
           formule: 0
@@ -178,28 +179,40 @@ PAC eau-eau indiv:
                 - sinon: 0
             - combustibles . électricité . abonnement individuel
           unité: €TTC/an
+        
         P1 consommation:
           produit:
             - combustibles . électricité . consommation individuel
             - installation . consommation combustible chaleur
           unité: €TTC/an
+
         P1 auxiliaires:
           produit:
             - combustibles . électricité . consommation individuel
             - installation . consommation auxiliaire
           unité: €TTC/an
+
+        P1 ECS par mode de chauffage:
+          applicable si : ecs . type de production = 'Avec équipement chauffage'
+          produit:
+            - combustibles . électricité . consommation individuel
+            - besoins . ECS par logement
+            - 1 / ratios . SCOP capteurs horizontaux
+
         P1 ballon ECS: &couts-p1-ballon-ecs
-          applicable si: installation . consommation chauffe-eau électrique >= 0
+          applicable si: installation . consommation chauffe-eau électrique > 0
           produit:
             - combustibles . électricité . consommation individuel
             - installation . consommation chauffe-eau électrique
           unité: €TTC/an
+
         P1 chauffe-eau solaire: &couts-p1-chauffe-eau-solaire
-          applicable si: installation . appoint chauffe-eau solaire >= 0
+          applicable si: installation . appoint chauffe-eau solaire > 0
           produit:
             - combustibles . électricité . consommation individuel
             - installation . appoint chauffe-eau solaire
           unité: €TTC/an
+
         P1 froid: &couts-p1-froid
           variations:
             - si:
@@ -299,6 +312,7 @@ PAC eau-eau indiv:
         P1prime: coûts . P1 auxiliaires + climatisation additionnelle . surcoût P1 auxiliaires
         P1ECS: &bilan-p1ecs
           le maximum de:
+            - coûts . P1 ECS par mode de chauffage
             - coûts . P1 ballon ECS
             - coûts . P1 chauffe-eau solaire
         P1Consofroid: coûts . P1 froid
@@ -430,6 +444,7 @@ PAC eau-eau coll:
         - si: amortissement . taux actualisation != 0
           alors: amortissement . taux actualisation * ((1 + amortissement . taux actualisation) ** ratios . durée de vie puits géothermiques) / ((1 + amortissement . taux actualisation) ** ratios . durée de vie puits géothermiques - 1)
         - sinon: 1 / ratios . durée de vie puits géothermiques
+
     installation:
       avec:
         production eau chaude sanitaire: ecs . production
@@ -452,20 +467,16 @@ PAC eau-eau coll:
         volume du ballon ECS: *inst-volume-du-ballon-ecs
         consommation chauffe-eau électrique: *inst-consommation-chauffe-eau-electrique
         appoint chauffe-eau solaire: *inst-appoint-chauffe-eau-solaire
-        consommation combustible chaleur:
+        consommation combustible chauffage:
           produit:
             - somme:
-                - besoins . chauffage par logement
-                - variations:
-                    - si: ecs . type de production = 'Avec équipement chauffage'
-                      alors: besoins . ECS par logement
-                    - sinon: 0
-            - 1 / ratios . SCOP champ de sondes
+              - besoins . chauffage par logement
+              - 1 / ratios . SCOP champ de sondes
           unité: kWh elec
+        consommation combustible chaleur: consommation combustible chauffage + besoins . ECS par logement
         consommation combustible froid: *inst-consommation-combustible-froid
         consommation auxiliaire: *inst-consommation-auxiliaire
         consommation hors électricité: *inst-consommation-hors-electricite
-        consommation électricité: *inst-consommation-electricite
         consommation groupe froid: climatisation additionnelle . consommation groupe froid
     coûts:
       avec:
@@ -509,19 +520,51 @@ PAC eau-eau coll:
                 - sinon: 0
             - combustibles . électricité . abonnement collectif / bâtiment . nombre de logements
           unité: €TTC/an
+
         P1 consommation:
           produit:
             - combustibles . électricité . consommation collectif
-            - installation . consommation combustible chaleur
+            - installation . consommation combustible chauffage
           unité: €TTC/an
+    
+        P1 ECS par mode de chauffage:
+          applicable si : ecs . type de production = 'Avec équipement chauffage'
+          produit:
+            - combustibles . électricité . tarif collectif . ECS
+            - besoins . ECS par logement
+            - 1 / ratios . SCOP champ de sondes
+
+        P1 chauffage:
+          produit:
+            - combustibles . électricité . tarif collectif . chauffage
+            - besoins . chauffage par logement
+            - 1 / ratios . SCOP champ de sondes          
+        
+        P1 froid:
+          produit:
+            - combustibles . électricité . tarif collectif . froid
+            - installation . consommation combustible froid
+          unité: €TTC/an
+      
         P1 auxiliaires:
           produit:
             - combustibles . électricité . consommation collectif
             - installation . consommation auxiliaire
           unité: €TTC/an
-        P1 ballon ECS: *couts-p1-ballon-ecs
-        P1 chauffe-eau solaire: *couts-p1-chauffe-eau-solaire
-        P1 froid: *couts-p1-froid
+
+        P1 ballon ECS:
+          applicable si: installation . consommation chauffe-eau électrique > 0
+          produit:
+            - combustibles . électricité . tarif collectif . ECS
+            - besoins . ECS par logement
+  
+        P1 chauffe-eau solaire:
+          applicable si: installation . appoint chauffe-eau solaire > 0
+          produit:
+            - combustibles . électricité . tarif collectif . ECS
+            - installation . appoint chauffe-eau solaire
+          unité: €TTC/an
+  
         petit entretien P2:
             produit:
               - ratios . petit entretien P2
