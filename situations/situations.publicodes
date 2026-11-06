@@ -60,7 +60,7 @@ parc social moyen:
     besoins . chauffage par logement: 7320 #parc social moyen
     climat . code département: "'75'"
     climat . température de référence chaud commune: -5
-    climatisation . incluse: non
+    climatisation . incluse: oui
     ecs . production: oui
     ecs . type de production: "'Avec équipement chauffage'"
 
