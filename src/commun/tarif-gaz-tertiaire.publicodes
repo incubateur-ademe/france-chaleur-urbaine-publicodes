@@ -95,3 +95,62 @@ combustibles . gaz . estimation abonnement tertiaire:
       alors: 9750
     - si: combustibles . gaz . puissance souscrite collectif ou tertiaire <= 2000
       alors: 10000
+
+tarif gaz petit collectif : 
+  avec:
+    fourniture fixe:
+      valeur: 302
+      unité: "€HTT/an"
+      note: "Tarification Activert d'ENGIE, moyenne 2025"
+    fourniture variable:
+      valeur: 43.8
+      unité: "€HTT/MWh"
+      note: "Tarification Activert d'ENGIE, moyenne 2025"
+    acheminement fixe :
+      valeur: 181
+      unité: "€HTT/MWh"
+      note: "Tarification Activert d'ENGIE, moyenne 2025"
+    acheminement variable:
+      valeur: 11.8
+      unité: "€HTT/MWh"
+      note: "Tarification Activert d'ENGIE, moyenne 2025"
+    obligations variable:
+      valeur: 19.0
+      unité: "€HTT/MWh"  
+      note: "Tarification Activert d'ENGIE, moyenne 2025"    
+    part fixe:
+      produit:
+        - somme:
+          - fourniture fixe
+          - acheminement fixe
+        - 1 + combustibles . gaz . taxes . TVA part fixe
+      unité: "€TTC/an"
+    part variable:
+      produit:
+        - somme:
+          - fourniture variable
+          - acheminement variable
+          - combustibles . gaz . taxes . TICGN
+        - 1 + combustibles . gaz . taxes . TVA part variable
+      unité: "€TTC/MWh"
+  note: "Tarification Activert d'ENGIE, moyenne 2025"
+
+tarif gaz grand collectif:
+  avec:
+    réseau: 
+      valeur: 10.2
+      unité: "€HTT/MWh"
+    fourniture:
+      valeur: 46.4
+      unité: "€HTT/MWh"
+    part variable:
+      produit:
+        - somme:
+          - réseau
+          - fourniture
+          - combustibles . gaz . taxes . TICGN
+        - 1 + combustibles . gaz . taxes . TVA part variable
+      unité: "€TTC/MWh"
+      note: "SDES prix du gaz naturel en france en 2025. Prix moyen fourniture et réseau HTT et ajout de la TICGN et de la TVA"
+      # Ici, nous surestimons légèrement le coûr par rapport au prix moyen payé par les entreprises en ajoutant les taxes entièrement.abattement.abattement.abattement
+      # Le coût semble être quand même proche de ce que paie la catégorie I2. Faut de mieux, nous n'avons pas de part fixe pour cette catégorie.

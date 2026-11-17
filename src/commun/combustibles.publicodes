@@ -37,11 +37,22 @@ combustibles:
           unité: €TTC/kWh
 
         abonnement collectif:
-          valeur: combustibles . gaz . abonnement part fixe collectif ou tertiaire
+          variations :
+            - si : gaz coll avec cond . installation . consommation combustible chaleur * bâtiment . nombre de logements / 1000 < 300
+              alors: 
+                valeur : tarif gaz petit collectif . part fixe
+            - sinon:
+                valeur : 0
           unité: €TTC/an
 
         consommation collectif:
-          valeur: combustibles . gaz . consommation part variable TTC
+          variations :
+            - si : gaz coll avec cond . installation . consommation combustible chaleur * bâtiment . nombre de logements / 1000 < 300
+              alors: 
+                valeur : tarif gaz petit collectif . part variable / 1000
+            - si : gaz coll avec cond . installation . consommation combustible chaleur * bâtiment . nombre de logements / 1000 >= 300
+              alors: 
+                valeur : tarif gaz grand collectif . part variable / 1000
           unité: €TTC/kWh
 
         puissance souscrite collectif ou tertiaire:
