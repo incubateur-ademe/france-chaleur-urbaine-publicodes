@@ -19,7 +19,7 @@ poêle à granulés:
           valeur: 16
           unité: an
         gros entretien P3:
-          par défaut: 0.00 / 100
+          par défaut: 1 / 100
           unité: €HT/€d'investissment # %
         investissement équipement:
           par défaut:
@@ -28,8 +28,9 @@ poêle à granulés:
               - 1 + investissement . TVA
           unité: €TTC
         petit entretien P2:
-          par défaut: 35 * (1 + investissement . TVA petit entretien P2)
+          par défaut: 162
           unité: €TTC/MWh
+          note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2026 (données 2025), coût d'exploitation d'un poêle à granulés"
         rendement poêle chauffage:
           valeur: 80%
           unité: '%'
@@ -194,9 +195,7 @@ poêle à granulés:
                   - installation . consommation groupe froid
           unité: €TTC/an
         petit entretien P2:
-            produit:
-              - ratios . petit entretien P2
-              - besoins . chauffage par logement / 1000
+            valeur: ratios . petit entretien P2
             unité: €TTC/an
         gros entretien P3: &couts-gros-entretien-p3
           produit:
@@ -356,12 +355,12 @@ chaudière à granulés:
               - 1 + investissement . TVA
           unité: €TTC
         petit entretien P2:
-          par défaut: 22.000 * (1 + investissement . TVA petit entretien P2)
+          par défaut: 37.000 * (1 + investissement . TVA petit entretien P2)
           unité: €TTC/MWh
+          note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2026 (données 2025), coût d'exploitation des chaudière à granulés collectives 0.5 à 3 MW"
         rendement chaudière chauffage:
           valeur: 82%
           unité: '%'
-
         coût équipement:
           variations:
             - si: chaudière à granulés . installation . puissance retenue < 25

@@ -27,6 +27,7 @@ gaz indiv avec cond:
         gros entretien P3:
           par défaut: 70
           unité: €HT
+          note: "Source : Observatoire SYNASAV 2023, coût annuel des réparations d'une chaudière gaz individuelle"
         investissement équipement:
           produit:
             - variations:
@@ -45,6 +46,7 @@ gaz indiv avec cond:
         petit entretien P2:
           par défaut: 143
           unité: €HT/an
+          note: "Source : Observatoire SYNASAV 2023, coût annuel des réparations d'une chaudière gaz individuelle"
         rendement chaudière ECS:
           valeur: 85%
           unité: '%'
@@ -369,6 +371,7 @@ gaz indiv sans cond:
         gros entretien P3:
           par défaut: 70
           unité: €HT
+          note: "Source : Observatoire SYNASAV 2023, coût annuel des réparations d'une chaudière gaz individuelle"
         investissement équipement:
           produit:
             - variations:
@@ -387,6 +390,7 @@ gaz indiv sans cond:
         petit entretien P2:
           par défaut: 143
           unité: €HT/an
+          note: "Source : Observatoire SYNASAV 2023, coût annuel des réparations d'une chaudière gaz individuelle"
         rendement chaudière:
           valeur: 75%
           unité: '%'
@@ -552,8 +556,9 @@ gaz coll avec cond:
           unité: €TTC
           note: 'Source : ELCIMAI 2024 et Atlantic 2024'
         petit entretien P2:
-          par défaut: 7.00 * (1 + investissement . TVA petit entretien P2)
+          par défaut: 9.00 * (1 + investissement . TVA petit entretien P2)
           unité: €TTC/MWh
+          note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2026 (données 2025), coût d'exploitation des chaudière collectives gaz"
         rendement chaudière ECS:
           valeur: 86%
           unité: '%'
@@ -780,8 +785,9 @@ gaz coll sans cond:
           unité: €TTC
           note: 'Source : ELCIMAI 2024'
         petit entretien P2:
-          par défaut: 7.00 * (1 + investissement . TVA petit entretien P2)
+          par défaut: 9.00 * (1 + investissement . TVA petit entretien P2)
           unité: €TTC/MWh
+          note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2026 (données 2025), coût d'exploitation des chaudière collectives gaz"
         rendement chaudière:
           valeur: 73%
           unité: '%'

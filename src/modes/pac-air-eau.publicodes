@@ -23,6 +23,7 @@ PAC air-eau indiv:
         gros entretien P3:
           par défaut: 134 * (1 + investissement . TVA gros entretien P3)
           unité: €TTC/MWh
+          note: "Source : Observatoire SYNASAV 2023, coût annuel des réparations d'une pompe à chaleur aérothermique"
         investissement équipement:
           produit:
             - PAC air-eau indiv . ratios . coût équipement
@@ -30,9 +31,11 @@ PAC air-eau indiv:
         petit entretien P2:
           par défaut: 199 * (1 + investissement . TVA petit entretien P2)
           unité: €TTC/MWh
+          note: "Source : Observatoire SYNASAV 2023, coût annuel de l'entretien d'une pompe à chaleur aérothermique"
+
         puissance unitaire réversible:
           valeur: 2.5
-
+        
         coût équipement:
           valeur: 13270
           unité: €HT
@@ -387,14 +390,16 @@ PAC air-eau coll:
         gros entretien P3:
           par défaut: 1.72 / 100
           unité: €HT/€d'investissment
+          note: 'Source : ELCIMAI 2024'
         investissement équipement:
           produit:
             - PAC air-eau coll . ratios . coût équipement au kW
             - PAC air-eau coll . installation . puissance retenue
             - 1 + investissement . TVA
         petit entretien P2:
-          par défaut: 9.8 *  (1 + investissement . TVA petit entretien P2)
+          par défaut: 24 *  (1 + investissement . TVA petit entretien P2)
           unité: €TTC/MWh
+          note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2026 (données 2025), OPEX PAC air/eau collectives"
         puissance unitaire réversible:
           valeur: 20
 
@@ -512,8 +517,7 @@ PAC air-eau coll:
         petit entretien P2:
             produit:
               - ratios . petit entretien P2
-              - (besoins . chauffage par logement + besoins . ECS par logement + besoins . climatisation par logement)
-              - bâtiment . nombre de logements / 1000
+              - PAC air-eau coll . installation . puissance retenue
             unité: €TTC/an
 
         gros entretien P3:

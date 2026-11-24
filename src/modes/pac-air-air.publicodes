@@ -22,6 +22,7 @@ PAC air-air indiv:
         gros entretien P3:
           par défaut: 134 * (1 + investissement . TVA gros entretien P3)
           unité: €TTC/MWh
+          note: "Source : Observatoire SYNASAV 2023, coût annuel des réparations d'une pompe à chaleur aérothermique"
         investissement équipement:
           produit:
             - PAC air-air indiv . ratios . coût équipement au kW
@@ -30,7 +31,7 @@ PAC air-air indiv:
         petit entretien P2:
           par défaut: 199 * (1 + investissement . TVA petit entretien P2)
           unité: €TTC/MWh
-
+          note: "Source : Observatoire SYNASAV 2023, coût annuel de l'entretien d'une pompe à chaleur aérothermique"
         coût équipement au kW:
           valeur: 734
           unité: €HT/kW
@@ -326,18 +327,19 @@ PAC air-air coll:
         gros entretien P3:
           par défaut: 1.72 / 100
           unité: €HT/€d'investissment
+          note: "Source : hypothèse ELCIMAÏ"
         investissement équipement:
           produit:
             - PAC air-air coll . ratios . coût équipement au kW
             - PAC air-air coll . installation . puissance retenue
             - 1 + investissement . TVA
         petit entretien P2:
-          par défaut: 9.8 * (1 + investissement . TVA petit entretien P2)
-          unité: €TTC/MWh
+          par défaut: 24 * (1 + investissement . TVA petit entretien P2)
+          unité: €TTC/kW
+          note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2026 (données 2025), OPEX PAR air/eau collectives extrapolé aux PAC air/air collectives"
         puissance unitaire réversible:
           valeur: 22
           unité: kW
-
         coût équipement au kW:
           valeur: 661
           unité: €HT/kW
@@ -426,8 +428,7 @@ PAC air-air coll:
         petit entretien P2:
             produit:
               - ratios . petit entretien P2
-              - (besoins . chauffage par logement + besoins . ECS par logement + besoins . climatisation par logement)
-              - bâtiment . nombre de logements / 1000
+              - PAC air-air coll . installation . puissance retenue
             unité: €TTC/an
 
         gros entretien P3:
