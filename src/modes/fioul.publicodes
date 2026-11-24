@@ -27,6 +27,7 @@ fioul indiv:
         gros entretien P3:
           par défaut: 70
           unité: €HT
+          note: "Source : Observatoire SYNASAV 2023, coût annuel des réparations d'une chaudière gaz individuelle extrapolé à une chaudière fioul"
         investissement équipement:
           produit:
             - variations:
@@ -44,6 +45,7 @@ fioul indiv:
         petit entretien P2:
           par défaut: 143
           unité: €HT
+          note: "Source : Observatoire SYNASAV 2023, coût annuel du contrat P2 d'une chaudière gaz individuelle extrapolé à une chaudière fioul"
         rendement chaudière:
           valeur: 73%
           unité: '%'
@@ -398,8 +400,9 @@ fioul coll:
             - 1 + investissement . TVA
           unité: €TTC
         petit entretien P2:
-          par défaut: 7.00 * (1 + investissement . TVA petit entretien P2)
+          par défaut: 9.00 * (1 + investissement . TVA petit entretien P2)
           unité: €TTC/MWh
+          note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2026 (données 2025), coût d'exploitation des chaudière collectives gaz, extrapolé aux chaudières fioul"
         rendement chaudière ECS:
           valeur: 71%
           unité: '%'
