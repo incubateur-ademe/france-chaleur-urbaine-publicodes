@@ -194,7 +194,7 @@ radiateur électrique:
               alors: réseau de froid . coûts . P1 froid
             - sinon:
                 produit:
-                  - combustibles . électricité . consommation collectif
+                  - combustibles . électricité . consommation individuel
                   - installation . consommation groupe froid
           unité: €TTC/an
         petit entretien P2:
