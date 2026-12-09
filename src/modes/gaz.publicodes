@@ -3,7 +3,7 @@
 # aides, émissions et bilan pour ce mode de chauffage.
 
 gaz indiv avec cond:
-  description: Chaudière gaz individuelle à condensation
+  description: Chaudière gaz individuelle à condensationnÒ
   avec:
     ratios:
       description: Paramétrage du mode — valeurs de référence (les clés historiques de compat.publicodes pointent ici)
