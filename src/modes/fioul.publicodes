@@ -32,16 +32,17 @@ fioul indiv:
           produit:
             - variations:
                 - si: fioul indiv . installation . puissance retenue <= 12
-                  alors: 2926
+                  alors: 2968
                 - si: fioul indiv . installation . puissance retenue <= 20
-                  alors: 3091
+                  alors: 3136
                 - si: fioul indiv . installation . puissance retenue <= 25
-                  alors: 3212
+                  alors: 3259
                 - si: fioul indiv . installation . puissance retenue <= 30
-                  alors: 3542
-                - sinon: 3982
+                  alors: 3593
+                - sinon: 4040
             - 1 + investissement . TVA
           unité: €TTC
+          note : "Source : ELCIMAI 2024 + actualisation INSEE BT40 (+1,45 %)[Indice BT40](https://www.insee.fr/fr/statistiques/serie/001710973)"
         petit entretien P2:
           par défaut: 143
           unité: €HT
@@ -341,7 +342,7 @@ fioul indiv:
             - total sans aides
             - (- aides)
 fioul coll:
-  description: Chaudière fioul collective
+ description: Chaudière fioul collective
   avec:
     ratios:
       description: Paramétrage du mode — valeurs de référence (les clés historiques de compat.publicodes pointent ici)
@@ -369,36 +370,37 @@ fioul coll:
           produit:
             - variations:
                 - si: fioul coll . installation . puissance retenue <= 35
-                  alors: 5280
+                  alors: 5357
                 - si: fioul coll . installation . puissance retenue <= 120
-                  alors: 16500
+                  alors: 16739
                 - si: fioul coll . installation . puissance retenue <= 200
-                  alors: 27500
+                  alors: 27899
                 - si: fioul coll . installation . puissance retenue <= 300
-                  alors: 41250
+                  alors: 41848
                 - si: fioul coll . installation . puissance retenue <= 400
-                  alors: 44000
+                  alors: 44638
                 - si: fioul coll . installation . puissance retenue <= 500
-                  alors: 49500
+                  alors: 50218
                 - si: fioul coll . installation . puissance retenue <= 600
-                  alors: 57569
+                  alors: 58403
                 - si: fioul coll . installation . puissance retenue <= 700
-                  alors: 67163
+                  alors: 68137
                 - si: fioul coll . installation . puissance retenue <= 800
-                  alors: 76758
+                  alors: 77871
                 - si: fioul coll . installation . puissance retenue <= 900
-                  alors: 86353
+                  alors: 87605
                 - si: fioul coll . installation . puissance retenue <= 1000
-                  alors: 95948
+                  alors: 97339
                 - si: fioul coll . installation . puissance retenue <= 1250
-                  alors: 119934
+                  alors: 121673
                 - si: fioul coll . installation . puissance retenue <= 1500
-                  alors: 143921
+                  alors: 146007
                 - si: fioul coll . installation . puissance retenue <= 1750
-                  alors: 167908
-                - sinon: 191895
+                  alors: 170342
+                - sinon: 194677
             - 1 + investissement . TVA
           unité: €TTC
+          note : "Source : ELCIMAI 2024 + actualisation INSEE BT40 2025 (+1,45 %) [Indice BT40](https://www.insee.fr/fr/statistiques/serie/001710973)"
         petit entretien P2:
           par défaut: 9.00 * (1 + investissement . TVA petit entretien P2)
           unité: €TTC/MWh

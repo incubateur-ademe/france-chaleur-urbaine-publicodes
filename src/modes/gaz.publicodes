@@ -32,17 +32,17 @@ gaz indiv avec cond:
           produit:
             - variations:
                 - si: gaz indiv avec cond . installation . puissance retenue <= 12
-                  alors: 2660
+                  alors: 3200
                 - si: gaz indiv avec cond . installation . puissance retenue <= 20
-                  alors: 2810
+                  alors: 3380
                 - si: gaz indiv avec cond . installation . puissance retenue <= 25
-                  alors: 2920
+                  alors: 3502
                 - si: gaz indiv avec cond . installation . puissance retenue <= 30
-                  alors: 3220
-                - sinon: 3620
+                  alors: 3740
+                - sinon: 4220
             - 1 + investissement . TVA
           unité: €TTC
-          note: 'Source : Atlantic 2023'
+          note: 'Source : Atlantic catalogue grand public 2025-2026 (https://documents.atlantic.fr/Atlantic-Catalogue-Grand-Public-2025-2026/144/#zoom=true)'
         petit entretien P2:
           par défaut: 143
           unité: €HT/an
@@ -376,17 +376,17 @@ gaz indiv sans cond:
           produit:
             - variations:
                 - si: gaz indiv sans cond . installation . puissance retenue <= 12
-                  alors: 2660
+                  alors: 3200
                 - si: gaz indiv sans cond . installation . puissance retenue <= 20
-                  alors: 2810
+                  alors: 3380
                 - si: gaz indiv sans cond . installation . puissance retenue <= 25
-                  alors: 2920
+                  alors: 3502
                 - si: gaz indiv sans cond . installation . puissance retenue <= 30
-                  alors: 3220
-                - sinon: 3620
+                  alors: 3740
+                - sinon: 3740
             - 1 + investissement . TVA
           unité: €TTC
-          note: 'Source : ELCIMAI 2024'
+          note: 'Source : Atlantic catalogue grand public 2025-2026 (https://documents.atlantic.fr/Atlantic-Catalogue-Grand-Public-2025-2026/144/#zoom=true)'
         petit entretien P2:
           par défaut: 143
           unité: €HT/an
@@ -520,41 +520,44 @@ gaz coll avec cond:
         gros entretien P3:
           par défaut: 1.72 / 100
           unité: €HT/€d'investissment # %
+        coût unitaire:
+          titre: Coût d'investissement des chaudières gaz par tranche de puissance
+          note: 'Source : ADEME — Coûts des EnR&R | Édition 2026'
+        coût unitaire moins de 500 kW:
+          valeur: 111
+          unité: €HTVA/kW
+        coût unitaire 500 kW à 1 MW:
+          valeur: 64
+          unité: €HTVA/kW
+        coût unitaire 1 MW à 3 MW:
+          valeur: 49
+          unité: €HTVA/kW
+        coût unitaire plus de 3 MW:
+          valeur: 38
+          unité: €HTVA/kW
+        coût unitaire applicable:
+          variations:
+            - si: gaz coll avec cond . installation . puissance retenue < 500
+              alors: coût unitaire moins de 500 kW
+              unité: €HTVA/kW
+            - si: gaz coll avec cond . installation . puissance retenue < 1000
+              alors: coût unitaire 500 kW à 1 MW
+              unité: €HTVA/kW
+            - si: gaz coll avec cond . installation . puissance retenue <= 3000
+              alors: coût unitaire 1 MW à 3 MW
+              unité: €HTVA/kW
+            - sinon: coût unitaire plus de 3 MW
+              unité: €HTVA/kW
+        coefficient TVA:
+          valeur: 1 + investissement . TVA
+          unité: €TTC/€HTVA
         investissement équipement:
           produit:
-            - variations:
-                - si: gaz coll avec cond . installation . puissance retenue <= 35
-                  alors: 4800
-                - si: gaz coll avec cond . installation . puissance retenue <= 120
-                  alors: 15000
-                - si: gaz coll avec cond . installation . puissance retenue <= 200
-                  alors: 25000
-                - si: gaz coll avec cond . installation . puissance retenue <= 300
-                  alors: 37500
-                - si: gaz coll avec cond . installation . puissance retenue <= 400
-                  alors: 40000
-                - si: gaz coll avec cond . installation . puissance retenue <= 500
-                  alors: 45000
-                - si: gaz coll avec cond . installation . puissance retenue <= 600
-                  alors: 52335
-                - si: gaz coll avec cond . installation . puissance retenue <= 700
-                  alors: 61058
-                - si: gaz coll avec cond . installation . puissance retenue <= 800
-                  alors: 69780
-                - si: gaz coll avec cond . installation . puissance retenue <= 900
-                  alors: 78503
-                - si: gaz coll avec cond . installation . puissance retenue <= 1000
-                  alors: 87225
-                - si: gaz coll avec cond . installation . puissance retenue <= 1250
-                  alors: 109031
-                - si: gaz coll avec cond . installation . puissance retenue <= 1500
-                  alors: 130838
-                - si: gaz coll avec cond . installation . puissance retenue <= 1750
-                  alors: 152644
-                - sinon: 174450
-            - 1 + investissement . TVA
+            - gaz coll avec cond . installation . puissance retenue
+            - coût unitaire applicable
+            - coefficient TVA
           unité: €TTC
-          note: 'Source : ELCIMAI 2024 et Atlantic 2024'
+          note: 'Source : ADEME — Coûts des EnR&R | Édition 2026'
         petit entretien P2:
           par défaut: 9.00 * (1 + investissement . TVA petit entretien P2)
           unité: €TTC/MWh

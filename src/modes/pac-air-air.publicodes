@@ -341,9 +341,9 @@ PAC air-air coll:
           valeur: 22
           unité: kW
         coût équipement au kW:
-          valeur: 661
+          valeur:  675
           unité: €HT/kW
-          note: 'Source : ELCIMAI 2024'
+          note: "Source : ELCIMAI 2024 + actualisation INSEE BT41 (Entre le BT41 moyen 2024 et le BT41 moyen 2025=2,18% d'augmentation)"
     annuité: *annuite-pac-air-air
     installation:
       avec:
