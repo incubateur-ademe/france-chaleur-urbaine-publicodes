@@ -16,7 +16,7 @@ poêle à granulés:
           valeur: 0.217391304
           unité: kg granulés/an/kWh
         durée de vie:
-          valeur: 16
+          valeur: 20
           unité: an
         gros entretien P3:
           par défaut: 1 / 100
@@ -24,21 +24,21 @@ poêle à granulés:
         investissement équipement:
           par défaut:
             produit:
-              - poêle à granulés . ratios . coût équipement 12 kW
+              - poêle à granulés . ratios . coût équipement 8 kW
               - 1 + investissement . TVA
           unité: €TTC
         petit entretien P2:
           par défaut: 162
-          unité: €TTC/MWh
+          unité: €TTC/an
           note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2026 (données 2025), coût d'exploitation d'un poêle à granulés"
         rendement poêle chauffage:
-          valeur: 80%
+          valeur: 85%
           unité: '%'
 
-        coût équipement 12 kW:
-          valeur: 5600
+        coût équipement 8 kW:
+          valeur: 5227
           unité: €HT
-          note: 'Source : Invicta 2024'
+          note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2026 (données 2025), coût d'investissement d'un poêle à granulés"
     annuité: &annuite-granules
       description: Annuité pour 1 € investi sur la durée de vie de l'équipement (fonction Excel PMT)
       variations:
@@ -343,38 +343,47 @@ chaudière à granulés:
           valeur: 0.217391304
           unité: kg granulés/an/kWh
         durée de vie:
-          valeur: 17
+          valeur: 20
           unité: an
+          note: "Source : ADEME, Coûts des EnR&R en France, édition 2026 (données 2025) — biomasse collective et tertiaire"
         gros entretien P3:
           par défaut: 0.00 / 100
           unité: €HT/€d'investissment # %
-        investissement équipement:
-          par défaut:
-            produit:
-              - chaudière à granulés . ratios . coût équipement
-              - 1 + investissement . TVA
-          unité: €TTC
         petit entretien P2:
           par défaut: 37.000 * (1 + investissement . TVA petit entretien P2)
           unité: €TTC/MWh
-          note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2026 (données 2025), coût d'exploitation des chaudière à granulés collectives 0.5 à 3 MW"
+          note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2026 (données 2025), coût d'exploitation des chaudières à granulés collectives 0.5 à 3 MW"
         rendement chaudière chauffage:
           valeur: 82%
           unité: '%'
-        coût équipement:
+        coût unitaire:
+          titre: Coût d'investissement des chaudières à granulés collectives par tranche de puissance
+          note: "Source : ADEME — Coûts des EnR&R en France, édition 2026 (données 2025), biomasse collective et tertiaire en usage direct. Coûts moyens des projets Fonds Chaleur/CCRT, pose comprise : valeurs divisées par 1,3 car le comparateur ajoute 30 % de pose."
+        coût unitaire moins de 500 kW:
+          valeur: 1052
+          unité: €HTVA/kW
+          note: "Source : ADEME 2026 — granulés < 0,5 MW (1 368 €HTVA/kW pose comprise)"
+        coût unitaire 500 kW à 3 MW:
+          valeur: 1087
+          unité: €HTVA/kW
+          note: "Source : ADEME 2026 — biomasse 0,5 à 3 MW (1 414 €HTVA/kW pose comprise)"
+        coût unitaire applicable:
           variations:
-            - si: chaudière à granulés . installation . puissance retenue < 25
-              alors: 750 * chaudière à granulés . installation . puissance retenue
-            - si: chaudière à granulés . installation . puissance retenue = 25
-              alors: 20000
-            - si: chaudière à granulés . installation . puissance retenue <= 30
-              alors: 26250
-            - si: chaudière à granulés . installation . puissance retenue <= 40
-              alors: 29750
-            - si: chaudière à granulés . installation . puissance retenue <= 50
-              alors: 37500
-            - sinon: 750 * chaudière à granulés . installation . puissance retenue
-          note: 'Source : Hargassner - coûts pour P != 50kW, ELCIMAI pour 50kW'
+            - si: chaudière à granulés . installation . puissance retenue < 500
+              alors: coût unitaire moins de 500 kW
+            - sinon: coût unitaire 500 kW à 3 MW
+          unité: €HTVA/kW
+        coefficient TVA:
+          valeur: 1 + investissement . TVA
+          unité: €TTC/€HTVA
+        investissement équipement:
+          par défaut:
+            produit:
+              - chaudière à granulés . installation . puissance retenue
+              - coût unitaire applicable
+              - coefficient TVA
+          unité: €TTC
+          note: "Source : ADEME — Coûts des EnR&R en France, édition 2026 (données 2025)"
     annuité: *annuite-granules
     installation:
       avec:

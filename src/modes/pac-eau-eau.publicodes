@@ -28,7 +28,7 @@ PAC eau-eau indiv:
           produit:
             - PAC eau-eau indiv . ratios . coût équipement au kW
             - PAC eau-eau indiv . installation . puissance retenue
-            - 1 + investissement . TVA
+            - 1 + investissement . TVA réduite
         petit entretien P2:
           par défaut: 199 * (1 + investissement . TVA petit entretien P2)
           unité: €TTC/MWh
@@ -37,9 +37,9 @@ PAC eau-eau indiv:
           valeur: 8
 
         coût équipement au kW:
-            valeur: 1818
+            valeur: 2208
             unité: €HT/kW
-            note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2022 (données 2020) — https://librairie.ademe.fr/energies/7941-evolution-des-couts-des-energies-renouvelables-et-de-recuperation-entre-2012-et-2022-synthese-9791029724978.html (page de la dernière édition, janv. 2025)"
+            note: "Source : ADEME — Coûts des EnR&R en France, édition 2026 (données 2025), PAC eau glycolée/eau sur capteurs horizontaux, 7-8 kWth : PAC 18 969 €TTC (TVA 5,5 %) + terrassement 5 984 €TTC (TVA 20 %), matériel et pose compris, ramené à 8 kW. Divisé par 1,3 car le comparateur ajoute 30 % de pose."
     annuité: &annuite-pac-eau-eau
       description: Annuité pour 1 € investi sur la durée de vie de l'équipement (fonction Excel PMT)
       variations:
@@ -394,20 +394,26 @@ PAC eau-eau coll:
         petit entretien P2:
           par défaut: 26 *  (1 + investissement . TVA petit entretien P2)
           unité: €TTC/MWh
-          note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2026 (données 2025), OPEX PAC eau/eau collectives sur aquifère superficiel"
+          note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2026 (données 2025), OPEX PAC eau/eau collectives sur champ de sondes"
 
         puissance unitaire:
           valeur: 46.52
 
+        coût total au kW:
+          valeur: 4746
+          unité: €HT/kW
+          note: "Source : ADEME — Coûts des EnR&R en France, édition 2026 (données 2025), PAC géothermiques collectives 40 à 130 kW sur champ de sondes : coût total PAC + captage, moyenne des projets Fonds Chaleur 2025, pose comprise, hors appoint."
+        part PAC dans le coût total:
+          valeur: 1323 / 2700
+          note: "Répartition PAC / captage de l'ADEME édition 2022 (1 323 et 1 377 €HT/kW), l'édition 2026 ne donnant que le coût total."
         coût au kW hors captage:
-            valeur: 1323
-            unité: €HT/kW
-            note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2022 (données 2020) — https://librairie.ademe.fr/energies/7941-evolution-des-couts-des-energies-renouvelables-et-de-recuperation-entre-2012-et-2022-synthese-9791029724978.html (page de la dernière édition, janv. 2025)"
-
+          valeur: coût total au kW * part PAC dans le coût total / 1.3
+          unité: €HT/kW
+          note: "Part PAC du coût ADEME 2026, divisée par 1,3 car le comparateur ajoute 30 % de pose sur la PAC (bilan . P4 PAC)."
         coût au kW captage champ de sondes:
-            valeur: 1377
-            unité: €HT/kW
-            note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2022 (données 2020) — https://librairie.ademe.fr/energies/7941-evolution-des-couts-des-energies-renouvelables-et-de-recuperation-entre-2012-et-2022-synthese-9791029724978.html (page de la dernière édition, janv. 2025)"
+          valeur: coût total au kW * (1 - part PAC dans le coût total)
+          unité: €HT/kW
+          note: "Part captage du coût ADEME 2026 (pas de pose ajoutée par le comparateur sur les forages)."
 
         investissement hors captage:
             produit:
@@ -433,15 +439,20 @@ PAC eau-eau coll:
               - PAC eau-eau coll . ratios . investissement captage champ de sondes
             note: 'Coût total, pendant collectif de PAC eau-eau indiv . ratios . investissement équipement — affiché par la page paramètres du front'
 
+        coût total au kW gamme 250:
+          valeur: 3602
+          unité: €HT/kW
+          note: "Source : ADEME — Coûts des EnR&R en France, édition 2026 (données 2025), PAC géothermique collective 250 kW sur champ de sondes : coût total PAC + captage, 13 projets Fonds Chaleur 2023-2025, pose comprise, hors appoint."
+        part PAC dans le coût total gamme 250:
+          valeur: 504 / 1625
+          note: "Répartition PAC / captage de l'ADEME édition 2022 (504 et 1 121 €HT/kW), l'édition 2026 ne donnant que le coût total."
         coût au kW hors captage gamme 250:
-          valeur: 504
+          valeur: coût total au kW gamme 250 * part PAC dans le coût total gamme 250 / 1.3
           unité: €HT/kW
-          note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2022 (données 2020) — https://librairie.ademe.fr/energies/7941-evolution-des-couts-des-energies-renouvelables-et-de-recuperation-entre-2012-et-2022-synthese-9791029724978.html (page de la dernière édition, janv. 2025)"
-
         coût au kW captage champ de sondes gamme 250:
-          valeur: 1121
+          valeur: coût total au kW gamme 250 * (1 - part PAC dans le coût total gamme 250)
           unité: €HT/kW
-          note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2022 (données 2020) — https://librairie.ademe.fr/energies/7941-evolution-des-couts-des-energies-renouvelables-et-de-recuperation-entre-2012-et-2022-synthese-9791029724978.html (page de la dernière édition, janv. 2025)"
+
     annuité: *annuite-pac-eau-eau
     annuité puits:
       description: Annuité pour 1 € investi sur la durée de vie des puits géothermiques (fonction Excel PMT)
@@ -474,7 +485,6 @@ PAC eau-eau coll:
         appoint chauffe-eau solaire: *inst-appoint-chauffe-eau-solaire
         consommation combustible chauffage:
           produit:
-            - somme:
               - besoins . chauffage par logement
               - 1 / ratios . SCOP champ de sondes
           unité: kWh elec
