@@ -397,7 +397,7 @@ réseau de chaleur:
                   - aides . éligibilité . éligible ma prime rénov
                   - aides . éligibilité . ressources du ménage = "Intermédiaire"
               alors: 400 €
-          uunité: €
+          unité: €
           note: "Source : MaPrimeRénov' par geste 2026, raccordement à un réseau de chaleur ou de froid (inchangé après le décret n° 2026-822 du 25 août 2026) — 1 200 / 800 / 400 €, dépense plafonnée à 1 800 €"
         coefficient coup de pouce maison:
           variations:
