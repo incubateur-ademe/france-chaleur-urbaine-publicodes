@@ -752,8 +752,7 @@ gaz coll sans cond:
         gros entretien P3:
           par défaut: 1.72 / 100
           unité: €HT/€d'investissment # %
-        investissement équipement:
-                  coût unitaire:
+        coût unitaire:
           titre: Coût d'investissement des chaudières gaz par tranche de puissance
           note: 'Source : ADEME — Coûts des EnR&R | Édition 2026'
         coût unitaire moins de 500 kW:

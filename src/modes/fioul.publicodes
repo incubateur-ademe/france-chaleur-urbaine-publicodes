@@ -342,7 +342,7 @@ fioul indiv:
             - total sans aides
             - (- aides)
 fioul coll:
- description: Chaudière fioul collective
+  description: Chaudière fioul collective
   avec:
     ratios:
       description: Paramétrage du mode — valeurs de référence (les clés historiques de compat.publicodes pointent ici)

@@ -256,24 +256,23 @@ PAC eau-eau indiv:
                   - aides . éligibilité . ressources du ménage = "Intermédiaire"
               alors: 6000 €
           unité: €
-          note: "Source : MaPrimeRénov' 2024 | Service-Public.fr — https://www.service-public.gouv.fr/particuliers/vosdroits/F35083"
+          note: "Source : MaPrimeRénov' par geste 2026, PAC géothermique (inchangée après le décret n° 2026-822 du 25 août 2026) — 11 000 / 9 000 / 6 000 €, dépense plafonnée à 18 000 €"
         coup de pouce:
           variations:
-            - si:
-                toutes ces conditions:
-                  - aides . éligibilité . éligible coup de pouce
-                  - aides . éligibilité . ressources du ménage = 'Modeste'
-              alors: 5000 €
-            - si:
-                toutes ces conditions:
-                  - aides . éligibilité . éligible coup de pouce
-                  - aides . éligibilité . ressources du ménage != 'Modeste'
-              alors: 5000 €
+            - si: aides . éligibilité . éligible coup de pouce
+              alors: aides . coup de pouce PAC eau-eau
+            - sinon: 0 €
           unité: €
-          note: 'Montant minimal de la prime - Source : Prime "Coup de pouce chauffage" | Service-Public.fr — https://www.ecologie.gouv.fr/politiques-publiques/coup-pouce-chauffage (dispositif réformé au 01/01/2026, montants planchers supprimés)'
+          note: "Coup de pouce Chauffage 2026 : prime CEE BAR-TH-172 × 5 (montants planchers des chartes supprimés au 01/01/2026)"
         CEE:
-          formule: 0
+          variations:
+            - si: aides . éligibilité . éligible coup de pouce
+              alors: 0 €
+            - si: aides . éligibilité . éligible CEE
+              alors: aides . CEE . BAR-TH-172 PAC eau-eau * aides . valeur CEE
+            - sinon: 0 €
           unité: €
+          note: "Prime CEE classique (fiche BAR-TH-172). Mise à 0 quand le Coup de pouce s'applique : la bonification Coup de pouce (CEE × 5) remplace la prime CEE classique, elle ne s'y ajoute pas."
         total:
           variations:
             - si: aides . éligibilité . prise en compte des aides

@@ -266,8 +266,8 @@ PAC air-eau indiv:
                   - aides . éligibilité . ressources du ménage = "Intermédiaire"
               alors: 3000 €
           unité: €
-          note: "Source : MaPrimeRénov' 2024 | Service-Public.fr — https://www.service-public.gouv.fr/particuliers/vosdroits/F35083"
-        coup de pouce:
+          note: "Source : MaPrimeRénov par geste 2026, PAC air/eau (inchangée après le décret n° 2026-822 du 25 août 2026) — 5 000 / 4 000 / 3 000 €, dépense plafonnée à 12 000 €"
+        coup de pouce :
           variations:
             - si: aides . éligibilité . éligible coup de pouce
               alors: aides . coup de pouce PAC air-eau
@@ -275,10 +275,13 @@ PAC air-eau indiv:
           unité: €
         CEE:
           variations:
+            - si: aides . éligibilité . éligible coup de pouce
+              alors: 0 €
             - si: aides . éligibilité . éligible CEE
               alors: aides . CEE . BAR-TH-171 PAC air-eau * aides . valeur CEE
             - sinon: 0 €
           unité: €
+          note: "Prime CEE classique (fiche BAR-TH-171). Mise à 0 quand le Coup de pouce s'applique : la bonification Coup de pouce (CEE × 5) remplace la prime CEE classique, elle ne s'y ajoute pas."
         total: &aides-total
           variations:
             - si: aides . éligibilité . prise en compte des aides

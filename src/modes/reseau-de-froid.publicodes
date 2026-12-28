@@ -44,7 +44,7 @@ réseau de froid:
               alors: 911
             - sinon: 790
           unité: €HT/logement
-          note: 'Source : ELCIMAI'
+          note: "Source : ELCIMAI — barème du réseau de chaleur majoré de 30 % (raccordement froid plus coûteux). Non actualisé en 2026 (coûts des réseaux stables 2023-2025 selon l'ADEME)."
 
         coût raccordement tertiaire:
           variations:
@@ -62,8 +62,8 @@ réseau de froid:
               alors: 185994
             - sinon: 227764
           unité: €HT
-          note: 'Source : ELCIMAI'
-
+          note: "Source : ELCIMAI — barème du réseau de chaleur majoré de 30 % (raccordement froid plus coûteux). Non actualisé en 2026 (coûts des réseaux stables 2023-2025 selon l'ADEME)."
+        
         coût sous-station:
           variations:
             - si: réseau de froid . installation . puissance retenue < 100
@@ -84,7 +84,7 @@ réseau de froid:
               alors: 36500
             - sinon: 39000
           unité: €HT
-          note: 'ELCIMAI'
+          note: "Source : ELCIMAI — barème du réseau de chaleur majoré de 30 % (raccordement froid plus coûteux). Non actualisé en 2026 (coûts des réseaux stables 2023-2025 selon l'ADEME)."
 
         frais de raccordement:
           par défaut:
@@ -192,7 +192,7 @@ réseau de froid:
                   - aides . éligibilité . ressources du ménage = "Intermédiaire"
               alors: 400 €
           unité: €
-          note: "Source : MaPrimeRénov' 2024 | Service-Public.fr — https://www.service-public.gouv.fr/particuliers/vosdroits/F35083"
+          note: "Source : MaPrimeRénov' par geste 2026, raccordement à un réseau de chaleur ou de froid (inchangé après le décret n° 2026-822 du 25 août 2026) — 1 200 / 800 / 400 €, dépense plafonnée à 1 800 €"
         coup de pouce:
           applicable si:
             est défini: coup de pouce

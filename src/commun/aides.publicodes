@@ -55,13 +55,13 @@ aides:
     CEE:
       avec:
         prix moyen ménage précaire:
-          valeur: 0.001159
+          valeur: 0.01771
           unité: €/kWh cumac
-          note: "Source : Registre national des CEE (EMMY), prix moyen pondéré mensuel — https://www.emmy.fr/public/donnees-mensuelles"
+          note: "Source : Registre national des CEE (EMMY), prix moyen pondéré de novembre 2026 (17,71 €/MWh cumac) — https://www.emmy.fr/public/donnees-mensuelles"
         prix moyen autre ménage:
-          valeur: 0.00688
+          valeur: 0.00888
           unité: €/kWh cumac
-          note: "Source : Registre national des CEE (EMMY), prix moyen pondéré mensuel — https://www.emmy.fr/public/donnees-mensuelles"
+          note: "Source : Registre national des CEE (EMMY), prix moyen pondéré de novembre 2026 (8,88 €/MWh cumac) — https://www.emmy.fr/public/donnees-mensuelles"
 
         # Résidentiel
         barème FCU résidentiel inf 125:
@@ -148,14 +148,51 @@ aides:
                 - si: climat . zone = 'H3'
                   alors: 0.7
 
+ 
+        BAR-TH-172 PAC eau-eau:
+          produit:
+            - montant
+            - facteur correctif selon la surface chauffée
+            - facteur correctif selon la zone géographique
+          unité: kWh cumac
+          note: "Source : fiche CEE BAR-TH-172 vA82-5 (PAC eau/eau ou eau glycolée/eau, maisons individuelles existantes), en vigueur au 01/09/2026"
+          avec:
+            montant:
+              variations:
+                - si: bâtiment . appartement ou maison = 'Appartement'
+                  alors: 0
+                - si: efficacité énergétique saisonnière < 111%
+                  alors: 0
+                - si: efficacité énergétique saisonnière < 170%
+                  alors: 101400
+                - sinon: 119400
+              unité: kWh cumac
+            efficacité énergétique saisonnière:
+              par défaut: PAC eau-eau indiv . ratios . SCOP capteurs horizontaux / 2.5
+              unité: '%'
+            facteur correctif selon la surface chauffée:
+              variations:
+                - si: bâtiment . surface tertiaire < 70
+                  alors: 0.5
+                - si: bâtiment . surface tertiaire < 90
+                  alors: 0.7
+                - sinon: 1
+            facteur correctif selon la zone géographique: aides . CEE . BAR-TH-171 PAC air-eau . facteur correctif selon la zone géographique
+
         ratio chauffe-eau solaire collectif:
           valeur: 0.196
 
+    coup de pouce PAC eau-eau:
+      applicable si: aides . éligibilité . éligible coup de pouce
+      valeur: aides . CEE . BAR-TH-172 PAC eau-eau * aides . valeur CEE * 5
+      unité: €
+      note: "Bonification Coup de pouce Chauffage : prime CEE BAR-TH-172 multipliée par 5 (PAC agréées uniquement depuis le 01/09/2026)"
+
     coup de pouce PAC air-eau:
       applicable si: aides . éligibilité . éligible coup de pouce
-      valeur: PAC air-eau indiv . aides . CEE * 5
+      valeur: aides . CEE . BAR-TH-171 PAC air-eau * aides . valeur CEE * 5
       unité: €
-
+      note: "Bonification Coup de pouce Chauffage : prime CEE BAR-TH-171 multipliée par 5 (PAC agréées uniquement depuis le 01/09/2026)"
 
     tertiaire:
       avec:

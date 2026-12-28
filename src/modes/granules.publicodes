@@ -207,24 +207,9 @@ poêle à granulés:
     aides:
       avec:
         ma prime rénov:
-          variations:
-            - si:
-                toutes ces conditions:
-                  - aides . éligibilité . éligible ma prime rénov
-                  - aides . éligibilité . ressources du ménage = "Très modeste"
-              alors: 1800 €
-            - si:
-                toutes ces conditions:
-                  - aides . éligibilité . éligible ma prime rénov
-                  - aides . éligibilité . ressources du ménage = "Modeste"
-              alors: 1500 €
-            - si:
-                toutes ces conditions:
-                  - aides . éligibilité . éligible ma prime rénov
-                  - aides . éligibilité . ressources du ménage = "Intermédiaire"
-              alors: 1000 €
+          valeur: 0
           unité: €
-          note: "Source : MaPrimeRénov' 2024 | Service-Public.fr — https://www.service-public.gouv.fr/particuliers/vosdroits/F35083"
+          note: "Poêle à granulés exclu de MaPrimeRénov' par geste depuis le 01/09/2026 (décret n° 2026-822 du 25 août 2026). Ancien barème, dossiers déposés jusqu'au 31/08/2026 : 1 250 / 1 000 / 750 €."
         coup de pouce: &aides-coup-de-pouce
           applicable si:
             est défini: coup de pouce
