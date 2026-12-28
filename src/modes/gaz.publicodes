@@ -383,7 +383,7 @@ gaz indiv sans cond:
                   alors: 3502
                 - si: gaz indiv sans cond . installation . puissance retenue <= 30
                   alors: 3740
-                - sinon: 3740
+                - sinon: 4220
             - 1 + investissement . TVA
           unité: €TTC
           note: 'Source : Atlantic catalogue grand public 2025-2026 (https://documents.atlantic.fr/Atlantic-Catalogue-Grand-Public-2025-2026/144/#zoom=true)'

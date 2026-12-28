@@ -42,14 +42,20 @@ aides:
           # alias Calculs économiques B93
           par défaut: oui
 
+        précarité énergétique:
+          une de ces conditions:
+            - aides . éligibilité . ressources du ménage = 'Très modeste'
+            - aides . éligibilité . ressources du ménage = 'Modeste'
+          note: "Depuis le 16/11/2026 (arrêté du 5 novembre 2026), un ménage est en précarité énergétique au sens des CEE s'il appartient aux déciles de revenus 1 à 5, soit les catégories très modeste et modeste."
+
     valeur CEE:
       par défaut:
         variations:
-          - si: aides . éligibilité . ressources du ménage = "Très modeste"
+          - si: aides . éligibilité . précarité énergétique
             alors: aides . CEE . prix moyen ménage précaire
           - sinon: aides . CEE . prix moyen autre ménage
       unité: €/kWh cumac
-      note: "Source : Registre national des CEE (EMMY), prix moyen pondéré mensuel — https://www.emmy.fr/public/donnees-mensuelles"
+      note: "Source : Registre national des CEE (EMMY), prix moyen pondéré mensuel — https://www.emmy.fr/public/donnees-mensuelles. Depuis le 16/11/2026 (arrêté du 5 novembre 2026), les ménages modestes sont aussi en précarité énergétique : ils reçoivent des CEE « précarité »."
 
     # Certificats d'économie d'énergie
     CEE:
@@ -182,17 +188,86 @@ aides:
         ratio chauffe-eau solaire collectif:
           valeur: 0.196
 
-    coup de pouce PAC eau-eau:
-      applicable si: aides . éligibilité . éligible coup de pouce
-      valeur: aides . CEE . BAR-TH-172 PAC eau-eau * aides . valeur CEE * 5
-      unité: €
-      note: "Bonification Coup de pouce Chauffage : prime CEE BAR-TH-172 multipliée par 5 (PAC agréées uniquement depuis le 01/09/2026)"
+    coup de pouce PAC:
+      description: Paramètres communs du Coup de pouce Chauffage des PAC air/eau (BAR-TH-171) et eau/eau (BAR-TH-172)
+      avec:
+        coefficient:
+          variations:
+            - si: aides . éligibilité . ressources du ménage = 'Modeste'
+              alors: 3
+            - sinon: 5
+          note: "Coefficient Coup de pouce Chauffage pour une PAC qui remplace une chaudière au charbon, au fioul ou au gaz : × 5 pour les ménages très modestes, intermédiaires et supérieurs, × 3 pour les ménages modestes (précarité énergétique hors très modestes) depuis le 16/11/2026 (arrêté du 5 novembre 2026)."
+        plafond applicable:
+          valeur: aides . éligibilité . précarité énergétique
+          note: "Le volume bonifié avec forfait est plafonné pour les ménages très modestes et modestes (arrêté du 8 décembre 2026)."
 
     coup de pouce PAC air-eau:
       applicable si: aides . éligibilité . éligible coup de pouce
-      valeur: aides . CEE . BAR-TH-171 PAC air-eau * aides . valeur CEE * 5
+      valeur: aides . CEE . BAR-TH-171 PAC air-eau * aides . coup de pouce PAC . coefficient * aides . valeur CEE
       unité: €
-      note: "Bonification Coup de pouce Chauffage : prime CEE BAR-TH-171 multipliée par 5 (PAC agréées uniquement depuis le 01/09/2026)"
+      note: "Coup de pouce Chauffage, formule cumulable avec MaPrimeRénov' : volume BAR-TH-171 × coefficient (5, ou 3 pour les ménages modestes). PAC agréées uniquement depuis le 01/09/2026."
+
+    coup de pouce PAC air-eau avec forfait:
+      applicable si: aides . éligibilité . éligible coup de pouce
+      variations:
+        - si: aides . CEE . BAR-TH-171 PAC air-eau = 0
+          alors: 0 €
+        - sinon: volume * aides . valeur CEE
+      unité: €
+      note: "Coup de pouce Chauffage renforcé, opérations engagées depuis le 11/12/2026 (arrêté du 8 décembre 2026, NOR ECOR2633054A) : volume BAR-TH-171 × coefficient + forfait. Non cumulable avec MaPrimeRénov' (aucune demande MaPrimeRénov' pour la PAC déposée avant le 01/01/2027)."
+      avec:
+        forfait:
+          variations:
+            - si: aides . éligibilité . précarité énergétique
+              alors: 358000
+            - si: aides . éligibilité . ressources du ménage = 'Intermédiaire'
+              alors: 690000
+            - sinon: 0
+          unité: kWh cumac
+        volume:
+          variations:
+            - si: aides . coup de pouce PAC . plafond applicable
+              alors:
+                le minimum de:
+                  - aides . CEE . BAR-TH-171 PAC air-eau * aides . coup de pouce PAC . coefficient + forfait
+                  - 800000
+            - sinon: aides . CEE . BAR-TH-171 PAC air-eau * aides . coup de pouce PAC . coefficient + forfait
+          unité: kWh cumac
+
+    coup de pouce PAC eau-eau:
+      applicable si: aides . éligibilité . éligible coup de pouce
+      valeur: aides . CEE . BAR-TH-172 PAC eau-eau * aides . coup de pouce PAC . coefficient * aides . valeur CEE
+      unité: €
+      note: "Coup de pouce Chauffage, formule cumulable avec MaPrimeRénov' : volume BAR-TH-172 × coefficient (5, ou 3 pour les ménages modestes). PAC agréées uniquement depuis le 01/09/2026."
+
+    coup de pouce PAC eau-eau avec forfait:
+      applicable si: aides . éligibilité . éligible coup de pouce
+      variations:
+        - si: aides . CEE . BAR-TH-172 PAC eau-eau = 0
+          alors: 0 €
+        - sinon: volume * aides . valeur CEE
+      unité: €
+      note: "Coup de pouce Chauffage renforcé, opérations engagées depuis le 11/12/2026 (arrêté du 8 décembre 2026, NOR ECOR2633054A) : volume BAR-TH-172 × coefficient + forfait. Non cumulable avec MaPrimeRénov' (aucune demande MaPrimeRénov' pour la PAC déposée avant le 01/01/2027)."
+      avec:
+        forfait:
+          variations:
+            - si: aides . éligibilité . ressources du ménage = 'Très modeste'
+              alors: 787000
+            - si: aides . éligibilité . ressources du ménage = 'Modeste'
+              alors: 644000
+            - si: aides . éligibilité . ressources du ménage = 'Intermédiaire'
+              alors: 828000
+            - sinon: 0
+          unité: kWh cumac
+        volume:
+          variations:
+            - si: aides . coup de pouce PAC . plafond applicable
+              alors:
+                le minimum de:
+                  - aides . CEE . BAR-TH-172 PAC eau-eau * aides . coup de pouce PAC . coefficient + forfait
+                  - 1215000
+            - sinon: aides . CEE . BAR-TH-172 PAC eau-eau * aides . coup de pouce PAC . coefficient + forfait
+          unité: kWh cumac
 
     tertiaire:
       avec:

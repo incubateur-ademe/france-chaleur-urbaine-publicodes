@@ -98,38 +98,11 @@ ecs additionnelle:
     aides panneau solaire:
       avec:
         ma prime rénov:
-          variations:
-            - si:
-                toutes ces conditions:
-                  - aides . éligibilité . éligible ma prime rénov
-                  - aides . éligibilité . ressources du ménage = "Très modeste"
-              alors: 4000 €
-            - si:
-                toutes ces conditions:
-                  - aides . éligibilité . éligible ma prime rénov
-                  - aides . éligibilité . ressources du ménage = "Modeste"
-              alors: 3000 €
-            - si:
-                toutes ces conditions:
-                  - aides . éligibilité . éligible ma prime rénov
-                  - aides . éligibilité . ressources du ménage = "Intermédiaire"
-              alors: 2000 €
-          unité: €
-          note: "Source : MaPrimeRénov' 2024 | Service-Public.fr — https://www.service-public.gouv.fr/particuliers/vosdroits/F35083"
+          valeur: 0 €
+          note: "Chauffe-eau solaire exclu de MaPrimeRénov' par geste depuis le 01/09/2026 (décret n° 2026-822 du 25 août 2026). Ancien barème : 4 000 / 3 000 / 2 000 €."
         coup de pouce:
-          variations:
-            - si:
-                toutes ces conditions:
-                  - aides . éligibilité . éligible coup de pouce
-                  - aides . éligibilité . ressources du ménage = 'Modeste'
-              alors: 5000 €
-            - si:
-                toutes ces conditions:
-                  - aides . éligibilité . éligible coup de pouce
-                  - aides . éligibilité . ressources du ménage != 'Modeste'
-              alors: 5000 €
-          unité: €
-          note: 'Montant minimal de la prime - Source : Prime "Coup de pouce chauffage" | Service-Public.fr — https://www.ecologie.gouv.fr/politiques-publiques/coup-pouce-chauffage (dispositif réformé au 01/01/2026, montants planchers supprimés)'
+          valeur: 0 €
+          note: "Le chauffe-eau solaire seul ne fait pas partie du Coup de pouce Chauffage (seul le système solaire combiné en bénéficie). Montants planchers des chartes supprimés depuis le 01/01/2026."
         CEE:
           variations:
             - si: aides . éligibilité . éligible CEE
