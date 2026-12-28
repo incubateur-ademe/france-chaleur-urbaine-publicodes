@@ -404,15 +404,19 @@ réseau de chaleur:
             - si: aides . éligibilité . ressources du ménage = 'Très modeste'
               alors: 2
             - si: aides . éligibilité . ressources du ménage = 'Modeste'
-              alors: 2
+              alors: 0
             - sinon: 1.5
-          note: "Bonification Coup de pouce Chauffage pour le raccordement d'une maison à un réseau de chaleur : CEE BAR-TH-137 × 2 pour les ménages modestes et très modestes, × 1,5 pour les autres (montants planchers des chartes supprimés au 01/01/2026)"
+          note: "Coup de pouce Chauffage pour le raccordement d'une maison (BAR-TH-137), opérations engagées depuis le 16/11/2026 (arrêté du 5 novembre 2026) : × 2 pour les ménages très modestes, × 1,5 pour les ménages hors précarité énergétique. Aucun coefficient n'est prévu pour les ménages modestes : ils touchent la prime CEE classique, au prix des CEE précarité."
+        coup de pouce applicable maison:
+          toutes ces conditions:
+            - aides . éligibilité . éligible coup de pouce
+            - bâtiment . appartement ou maison = 'Maison'
+            - réseau de chaleur . caractéristiques . taux EnRR > 50 %
+            - coefficient coup de pouce maison > 0
+          note: "Le Coup de pouce ne s'applique qu'au raccordement à un réseau de chaleur alimenté majoritairement par des énergies renouvelables ou de récupération."
         coup de pouce:
           variations:
-            - si:
-                toutes ces conditions:
-                  - aides . éligibilité . éligible coup de pouce
-                  - bâtiment . appartement ou maison = 'Maison'
+            - si: coup de pouce applicable maison
               alors: réseau de chaleur . aides cumac . BAR-TH-137 * aides . valeur CEE * coefficient coup de pouce maison
             - sinon: 0 €
           unité: €
@@ -422,7 +426,7 @@ réseau de chaleur:
             - si: bâtiment . appartement ou maison = 'Maison'
               alors:
                 variations:
-                  - si: aides . éligibilité . éligible coup de pouce
+                  - si: coup de pouce applicable maison
                     alors: 0 €
                   - sinon: réseau de chaleur . aides cumac . BAR-TH-137 * aides . valeur CEE
             - sinon:
