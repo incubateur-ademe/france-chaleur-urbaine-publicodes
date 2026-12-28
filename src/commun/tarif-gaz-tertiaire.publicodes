@@ -130,7 +130,7 @@ tarif gaz petit collectif :
         - somme:
           - fourniture variable
           - acheminement variable
-          - combustibles . gaz . taxes . TICGN
+          - combustibles . gaz . taxes . TICGN * 1000 kWh/MWh
         - 1 + combustibles . gaz . taxes . TVA part variable
       unité: "€TTC/MWh"
   note: "Tarification Activert d'ENGIE, moyenne 2025"
@@ -148,7 +148,7 @@ tarif gaz grand collectif:
         - somme:
           - réseau
           - fourniture
-          - combustibles . gaz . taxes . TICGN
+          - combustibles . gaz . taxes . TICGN * 1000 kWh/MWh
         - 1 + combustibles . gaz . taxes . TVA part variable
       unité: "€TTC/MWh"
       note: "SDES prix du gaz naturel en france en 2025. Prix moyen fourniture et réseau HTT et ajout de la TICGN et de la TVA"

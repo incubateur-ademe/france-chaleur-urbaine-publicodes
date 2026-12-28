@@ -43,9 +43,12 @@ aides:
           par défaut: oui
 
         précarité énergétique:
-          une de ces conditions:
-            - aides . éligibilité . ressources du ménage = 'Très modeste'
-            - aides . éligibilité . ressources du ménage = 'Modeste'
+          toutes ces conditions:
+            - aides . éligibilité . particulier
+            - bâtiment . type = 'résidentiel'
+            - une de ces conditions:
+                - aides . éligibilité . ressources du ménage = 'Très modeste'
+                - aides . éligibilité . ressources du ménage = 'Modeste'
           note: "Depuis le 16/11/2026 (arrêté du 5 novembre 2026), un ménage est en précarité énergétique au sens des CEE s'il appartient aux déciles de revenus 1 à 5, soit les catégories très modeste et modeste."
 
     valeur CEE:

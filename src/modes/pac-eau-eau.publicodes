@@ -576,7 +576,7 @@ PAC eau-eau coll:
       
         P1 auxiliaires:
           produit:
-            - combustibles . électricité . tarif collectif
+            - combustibles . électricité . tarif collectif . chauffage
             - installation . consommation auxiliaire
           unité: €TTC/an
 

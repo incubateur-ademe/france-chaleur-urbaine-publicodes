@@ -110,8 +110,6 @@ réseau de froid:
         production eau chaude sanitaire: non
         puissance refroidissement:
           formule: dimensionnement . puissance refroidissement appelée / ratios . rendement sous station * bâtiment . nombre de logements
-          # unité: kW # corrigé pour faire fonctionner la division
-          # QUESTION : Quelle est l'unité ? Peut-on changer l'unité pour kW ?
           unité: kW
         puissance équipement:
           somme:
