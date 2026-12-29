@@ -36,6 +36,11 @@ combustibles:
           valeur: combustibles . gaz . consommation part variable TTC
           unité: €TTC/kWh
 
+        rapport PCS PCI:
+          valeur: 1.11
+          unité: kWh PCS/kWh PCI
+          note: "Les prix du gaz (CRE, ENGIE, SDES) sont exprimés en kWh PCS, l'unité de la facture, alors que la consommation du comparateur est calculée en kWh PCI (0,0970 Nm3/kWh PCI). Rapport PCS/PCI du gaz naturel : 1,11 — ADEME, Base Carbone v23.6, gaz naturel 2022 mix moyen : 0,239 kgCO2e/kWh PCI et 0,215 kgCO2e/kWh PCS."
+
         abonnement collectif:
           variations :
             - si : gaz coll avec cond . installation . consommation combustible chaleur * bâtiment . nombre de logements / 1000 < 300

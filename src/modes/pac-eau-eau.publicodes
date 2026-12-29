@@ -400,12 +400,15 @@ PAC eau-eau coll:
           somme:
             - 5
             - pac . température émetteurs delta
-        durée de vie: PAC eau-eau indiv . ratios . durée de vie  # valeur partagée entre variantes
+        durée de vie:
+          valeur: 25
+          unité: an
+          note: "Source : ADEME, Coûts des EnR&R en France, édition 2026 (sous-jacents LCOE production de chaleur), §6.2 Géothermie de surface collective tertiaire, PAC sur champ de sondes : durée de vie des PAC 25 ans (AFPG 2024)."
         gros entretien P3:
           par défaut: 1.72 / 100
           unité: €HT/€d'investissment
         petit entretien P2:
-          par défaut: 26 *  (1 + investissement . TVA petit entretien P2)
+          par défaut: 4.8 *  (1 + investissement . TVA petit entretien P2)
           unité: €TTC/MWh
           note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2026 (données 2025), OPEX PAC eau/eau collectives sur champ de sondes"
 

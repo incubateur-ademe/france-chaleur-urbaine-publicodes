@@ -16,8 +16,9 @@ réseau de chaleur:
           unité: an
           note : durée d'amortissement du raccordement de la sous-station au bâtiment
         durée sous station:
-          valeur: 20
+          valeur: 30
           unité: an
+          note: "Source : fiches CEE BAT-TH-127 et BAR-TH-137 (raccordement à un réseau de chaleur), durée de vie conventionnelle 30 ans — BAT-TH-127 publiée au JO du 27 novembre 2026, texte 22 — https://aida.ineris.fr/sites/default/files/2026-12/BAT-TH-127%2Bannexes_20261120.pdf"
         conso auxiliaire ECS:
           valeur: 99%
           unité: '%'
@@ -436,12 +437,12 @@ réseau de chaleur:
                         alors:
                           variations:
                             - si: bâtiment . nombre de logements <= 125
-                              alors: aides . CEE . barème FCU résidentiel inf 125
+                              alors: aides . CEE . barème FCU résidentiel inf 125 variable * bâtiment . nombre de logements + aides . CEE . barème FCU résidentiel inf 125 fixe
                             - sinon: aides . CEE . barème FCU résidentiel sup 125 variable * bâtiment . nombre de logements + aides . CEE . barème FCU résidentiel sup 125 fixe
                       - sinon:
                           variations:
                             - si: bâtiment . surface tertiaire <= 7500
-                              alors: aides . CEE . barème FCU tertiaire inf 7500
+                              alors: aides . CEE . barème FCU tertiaire inf 7500 variable * bâtiment . surface tertiaire + aides . CEE . barème FCU tertiaire inf 7500 fixe
                             - sinon: aides . CEE . barème FCU tertiaire sup 7500 variable * bâtiment . surface tertiaire + aides . CEE . barème FCU tertiaire sup 7500 fixe
                   - aides . valeur CEE
                   - aides . CEE . facteur correctif RCU

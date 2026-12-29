@@ -72,37 +72,45 @@ aides:
           unité: €/kWh cumac
           note: "Source : Registre national des CEE (EMMY), prix moyen pondéré de novembre 2026 (8,88 €/MWh cumac) — https://www.emmy.fr/public/donnees-mensuelles"
 
-        # Résidentiel
-        barème FCU résidentiel inf 125:
-          valeur: 12000000
-          unité: kWh cumac
-          note: "Source : Gouvernement 2024 — https://www.ecologie.gouv.fr/politiques-publiques/coup-pouce-chauffage-batiments-residentiels-collectifs-tertiaires"
-        barème FCU résidentiel sup 125 variable:
-          valeur: 77000
-          # QUESTION : est-ce appartement = logement ? pour harmoniser les unités vers logement
+        # Résidentiel (barème 2026)
+        barème FCU résidentiel inf 125 variable:
+          valeur: 24000
           unité: kWh cumac/logement
-          note: "Source : Gouvernement 2024 — https://www.ecologie.gouv.fr/politiques-publiques/coup-pouce-chauffage-batiments-residentiels-collectifs-tertiaires"
-        barème FCU résidentiel sup 125 fixe:
-          valeur: 2300000
+          note: "Source : Coup de pouce Chauffage des bâtiments résidentiels collectifs et tertiaires, opérations engagées à partir du 1er janvier 2026 (arrêté du 27 décembre 2025), BAR-TH-137 réseau efficace : 24 000 × N + 9 000 000 kWh cumac par sous-station jusqu'à 125 logements, 54 000 × N + 5 200 000 au-delà — https://www.ecologie.gouv.fr/politiques-publiques/coup-pouce-chauffage-batiments-residentiels-collectifs-tertiaires"
+        barème FCU résidentiel inf 125 fixe:
+          valeur: 9000000
           unité: kWh cumac
-          note: "Source : Gouvernement 2024 — https://www.ecologie.gouv.fr/politiques-publiques/coup-pouce-chauffage-batiments-residentiels-collectifs-tertiaires"
+          note: (même note)
+        barème FCU résidentiel sup 125 variable:
+          valeur: 54000
+          unité: kWh cumac/logement
+          note: (même note)
+        barème FCU résidentiel sup 125 fixe:
+          valeur: 5200000
+          unité: kWh cumac
+          note: (même note)
         facteur correctif RCU:
           valeur: 75
           unité: '%'
           note: 'Source : FCU'
 
-        # Tertiaire
-        # Source à documenter (vraisemblablement le même barème gouvernemental 2024
-        # que le résidentiel).
-        barème FCU tertiaire inf 7500:
-          valeur: 11000000
+        # Tertiaire (barème 2026)
+        barème FCU tertiaire inf 7500 variable:
+          valeur: 200
           unité: kWh cumac/m2
-        barème FCU tertiaire sup 7500 variable:
-          valeur: 1070
-          unité: kWh cumac/m2
-        barème FCU tertiaire sup 7500 fixe:
-          valeur: 2300000
+          note: "Source : Coup de pouce Chauffage, opérations engagées à partir du 1er janvier 2026, BAT-TH-127 : 200 × S + 9 500 000 kWh cumac jusqu'à 7 500 m², 800 × S + 5 000 000 au-delà — fiche Dalkia BAT-TH-127, janvier 2026 ; à confirmer dans l'arrêté du 27 décembre 2025."
+        barème FCU tertiaire inf 7500 fixe:
+          valeur: 9500000
           unité: kWh cumac
+          note: (même note)
+        barème FCU tertiaire sup 7500 variable:
+          valeur: 800
+          unité: kWh cumac/m2
+          note: (même note)
+        barème FCU tertiaire sup 7500 fixe:
+          valeur: 5000000
+          unité: kWh cumac
+          note: (même note)
 
         BAR-TH-171 PAC air-eau:
           produit:
