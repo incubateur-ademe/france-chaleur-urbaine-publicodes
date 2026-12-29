@@ -108,7 +108,7 @@ aides:
           unité: kWh cumac/m2
           note: "Source : Coup de pouce Chauffage, opérations engagées à partir du 1er janvier 2026, BAT-TH-127 : 200 × S + 9 500 000 kWh cumac jusqu'à 7 500 m², 800 × S + 5 000 000 au-delà — fiche Dalkia BAT-TH-127, janvier 2026 ; à confirmer dans l'arrêté du 27 décembre 2025."
         barème FCU tertiaire sup 7500 fixe:
-          valeur: 500000
+          valeur: 5000000
           unité: kWh cumac
           note: "Source : Coup de pouce Chauffage, opérations engagées à partir du 1er janvier 2026, BAT-TH-127 : 200 × S + 9 500 000 kWh cumac jusqu'à 7 500 m², 800 × S + 5 000 000 au-delà — fiche Dalkia BAT-TH-127, janvier 2026 ; à confirmer dans l'arrêté du 27 décembre 2025."
 
