@@ -181,7 +181,7 @@ solaire thermique:
             - variations:
                 - si: bâtiment . appartement ou maison = 'Maison'
                   alors: combustibles . électricité . consommation individuel
-                - sinon: combustibles . électricité . consommation collectif
+                - sinon: combustibles . électricité . tarif collectif . ECS
           unité: €/an
 
         P2 et P3:

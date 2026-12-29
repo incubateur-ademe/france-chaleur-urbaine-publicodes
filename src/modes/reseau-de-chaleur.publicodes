@@ -16,8 +16,9 @@ réseau de chaleur:
           unité: an
           note : durée d'amortissement du raccordement de la sous-station au bâtiment
         durée sous station:
-          valeur: 22
+          valeur: 20
           unité: an
+          note: "Source : ADEME, Coûts des EnR&R en France, édition 2026 (sous-jacents LCOE production de chaleur), §10 Réseaux de chaleur : durée de vie des sous-stations 20 ans (échanges avec des experts de la filière)."
         conso auxiliaire ECS:
           valeur: 99%
           unité: '%'
@@ -57,8 +58,7 @@ réseau de chaleur:
               alors: 701
             - sinon: 608
           unité: €HT/logement
-          note: "Source : Enquête annuelle des réseaux de chaleur et de froid, édition 2024 (données 2023) — FEDENE/AMORCE sous maîtrise d'ouvrage du SDES — https://fedene.fr/enquete-annuelle-des-reseaux-de-chaleur-froid-2024/"
-
+          note: "Source : coûts de raccordement (branchement de 50 m + sous-station), données 2023 — volet économique de l'enquête annuelle des réseaux de chaleur (AMORCE), source exacte à confirmer. Non actualisé en 2026 : coûts des réseaux stables entre 2023 et 2025 selon l'ADEME (1 433 → 1 432 €HT/ml)."
         coût raccordement tertiaire:
           variations:
             - si: bâtiment . surface tertiaire < 2500
@@ -75,8 +75,7 @@ réseau de chaleur:
               alors: 143072
             - sinon: 175203
           unité: €HT
-          note: "Source : Enquête annuelle des réseaux de chaleur et de froid, édition 2024 (données 2023) — FEDENE/AMORCE sous maîtrise d'ouvrage du SDES — https://fedene.fr/enquete-annuelle-des-reseaux-de-chaleur-froid-2024/"
-
+          note: "Source : coûts de raccordement (branchement de 50 m + sous-station), données 2023 — volet économique de l'enquête annuelle des réseaux de chaleur (AMORCE), source exacte à confirmer. Non actualisé en 2026 : coûts des réseaux stables entre 2023 et 2025 selon l'ADEME (1 433 → 1 432 €HT/ml)."
         coût sous-station:
           variations:
             - si: réseau de chaleur . installation . puissance retenue <= 100
@@ -363,7 +362,7 @@ réseau de chaleur:
               alors: réseau de froid . coûts . P1 froid
             - sinon:
                 produit:
-                  - combustibles . électricité . consommation collectif
+                  - combustibles . électricité . tarif collectif . chauffage
                   - installation . consommation groupe froid
           unité: €TTC/an
         petit entretien P2:
@@ -400,39 +399,56 @@ réseau de chaleur:
                   - aides . éligibilité . ressources du ménage = "Intermédiaire"
               alors: 400 €
           unité: €
-          note: "Source : MaPrimeRénov' 2024 | Service-Public.fr — https://www.service-public.gouv.fr/particuliers/vosdroits/F35083"
+          note: "Source : MaPrimeRénov' par geste 2026, raccordement à un réseau de chaleur ou de froid (inchangé après le décret n° 2026-822 du 25 août 2026) — 1 200 / 800 / 400 €, dépense plafonnée à 1 800 €"
+        coefficient coup de pouce maison:
+          variations:
+            - si: aides . éligibilité . ressources du ménage = 'Très modeste'
+              alors: 2
+            - si: aides . éligibilité . ressources du ménage = 'Modeste'
+              alors: 0
+            - sinon: 1.5
+          note: "Coup de pouce Chauffage pour le raccordement d'une maison (BAR-TH-137), opérations engagées depuis le 16/11/2026 (arrêté du 5 novembre 2026) : × 2 pour les ménages très modestes, × 1,5 pour les ménages hors précarité énergétique. Aucun coefficient n'est prévu pour les ménages modestes : ils touchent la prime CEE classique, au prix des CEE précarité."
+        coup de pouce applicable maison:
+          toutes ces conditions:
+            - aides . éligibilité . éligible coup de pouce
+            - bâtiment . appartement ou maison = 'Maison'
+            - réseau de chaleur . caractéristiques . taux EnRR > 50 %
+            - coefficient coup de pouce maison > 0
+          note: "Le Coup de pouce ne s'applique qu'au raccordement à un réseau de chaleur alimenté majoritairement par des énergies renouvelables ou de récupération."
         coup de pouce:
           variations:
-            - si:
-                toutes ces conditions:
-                  - aides . éligibilité . éligible coup de pouce
-                  - aides . éligibilité . ressources du ménage = 'Modeste'
-              alors: 700 €
-            - si:
-                toutes ces conditions:
-                  - aides . éligibilité . éligible coup de pouce
-                  - aides . éligibilité . ressources du ménage != 'Modeste'
-              alors: 450 €
+            - si: coup de pouce applicable maison
+              alors: réseau de chaleur . aides cumac . BAR-TH-137 * aides . valeur CEE * coefficient coup de pouce maison
+            - sinon: 0 €
           unité: €
-          note: 'Montant minimal de la prime - Source : Prime "Coup de pouce chauffage" | Service-Public.fr — https://www.ecologie.gouv.fr/politiques-publiques/coup-pouce-chauffage (dispositif réformé au 01/01/2026, montants planchers supprimés)'
+          note: "Coup de pouce Chauffage 2026, maisons individuelles uniquement : prime CEE BAR-TH-137 bonifiée. En collectif, le Coup de pouce est déjà compté dans la ligne CEE (barème FCU)."
         CEE:
-          produit:
-            - variations:
-                - si: bâtiment . type = 'résidentiel'
-                  alors:
-                    variations:
-                      - si: bâtiment . nombre de logements <= 125
-                        alors: aides . CEE . barème FCU résidentiel inf 125
-                      - sinon: aides . CEE . barème FCU résidentiel sup 125 variable * bâtiment . nombre de logements + aides . CEE . barème FCU résidentiel sup 125 fixe
-                - sinon:
-                    variations:
-                      - si: bâtiment . surface tertiaire <= 7500
-                        alors: aides . CEE . barème FCU tertiaire inf 7500
-                      - sinon: aides . CEE . barème FCU tertiaire sup 7500 variable * bâtiment . surface tertiaire + aides . CEE . barème FCU tertiaire sup 7500 fixe
-            - aides . valeur CEE
-            - aides . CEE . facteur correctif RCU
-            - 1 / bâtiment . nombre de logements
+          variations:
+            - si: bâtiment . appartement ou maison = 'Maison'
+              alors:
+                variations:
+                  - si: coup de pouce applicable maison
+                    alors: 0 €
+                  - sinon: réseau de chaleur . aides cumac . BAR-TH-137 * aides . valeur CEE
+            - sinon:
+                produit:
+                  - variations:
+                      - si: bâtiment . type = 'résidentiel'
+                        alors:
+                          variations:
+                            - si: bâtiment . nombre de logements <= 125
+                              alors: aides . CEE . barème FCU résidentiel inf 125 variable * bâtiment . nombre de logements + aides . CEE . barème FCU résidentiel inf 125 fixe
+                            - sinon: aides . CEE . barème FCU résidentiel sup 125 variable * bâtiment . nombre de logements + aides . CEE . barème FCU résidentiel sup 125 fixe
+                      - sinon:
+                          variations:
+                            - si: bâtiment . surface tertiaire <= 7500
+                              alors: aides . CEE . barème FCU tertiaire inf 7500 variable * bâtiment . surface tertiaire + aides . CEE . barème FCU tertiaire inf 7500 fixe
+                            - sinon: aides . CEE . barème FCU tertiaire sup 7500 variable * bâtiment . surface tertiaire + aides . CEE . barème FCU tertiaire sup 7500 fixe
+                  - aides . valeur CEE
+                  - aides . CEE . facteur correctif RCU
+                  - 1 / bâtiment . nombre de logements
           unité: €
+          note: "Maison : prime CEE classique BAR-TH-137, mise à 0 quand le Coup de pouce s'applique (il la remplace). Logement collectif : barème FCU (Coup de pouce collectif), inchangé."
         total:
           variations:
             - si: aides . éligibilité . prise en compte des aides

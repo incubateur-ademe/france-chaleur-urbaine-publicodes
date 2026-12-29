@@ -22,29 +22,32 @@ gaz indiv avec cond:
           valeur: 0.0970
           unité: Nm3/kWh PCI
         durée de vie:
-          valeur: 17
+          valeur: 20
           unité: an
+          note: "Source : ADEME, Coûts des EnR&R en France, édition 2026 (sous-jacents LCOE production de chaleur), §9.1 Solutions individuelles, chaudière à gaz individuelle : durée de vie 20 ans."
         gros entretien P3:
           par défaut: 70
           unité: €HT
+          note: "Source : Observatoire SYNASAV 2023, coût annuel des réparations d'une chaudière gaz individuelle"
         investissement équipement:
           produit:
             - variations:
                 - si: gaz indiv avec cond . installation . puissance retenue <= 12
-                  alors: 2660
+                  alors: 3200
                 - si: gaz indiv avec cond . installation . puissance retenue <= 20
-                  alors: 2810
+                  alors: 3380
                 - si: gaz indiv avec cond . installation . puissance retenue <= 25
-                  alors: 2920
+                  alors: 3502
                 - si: gaz indiv avec cond . installation . puissance retenue <= 30
-                  alors: 3220
-                - sinon: 3620
+                  alors: 3740
+                - sinon: 4220
             - 1 + investissement . TVA
           unité: €TTC
-          note: 'Source : Atlantic 2023'
+          note: 'Source : Atlantic catalogue grand public 2025-2026 (https://documents.atlantic.fr/Atlantic-Catalogue-Grand-Public-2025-2026/144/#zoom=true)'
         petit entretien P2:
           par défaut: 143
           unité: €HT/an
+          note: "Source : Observatoire SYNASAV 2023, coût annuel des réparations d'une chaudière gaz individuelle"
         rendement chaudière ECS:
           valeur: 85%
           unité: '%'
@@ -199,6 +202,7 @@ gaz indiv avec cond:
             - combustibles . gaz . consommation individuel
             - installation . consommation combustible chaleur
             - 1 / ratios . conso combustible
+            - combustibles . gaz . rapport PCS PCI
           unité: €TTC/an
         P1 auxiliaires: &couts-p1-auxiliaires
           produit:
@@ -226,7 +230,7 @@ gaz indiv avec cond:
               alors: réseau de froid . coûts . P1 froid
             - sinon:
                 produit:
-                  - combustibles . électricité . consommation collectif
+                  - combustibles . électricité . tarif collectif . froid
                   - installation . consommation groupe froid
           unité: €TTC/an
         petit entretien P2: &couts-petit-entretien-p2-indiv
@@ -364,29 +368,32 @@ gaz indiv sans cond:
           valeur: 0.0970
           unité: Nm3/kWh PCI
         durée de vie:
-          valeur: 17
+          valeur: 20
           unité: an
+          note: "Source : ADEME, Coûts des EnR&R en France, édition 2026 (sous-jacents LCOE production de chaleur), §9.1 Solutions individuelles, chaudière à gaz individuelle : durée de vie 20 ans."
         gros entretien P3:
           par défaut: 70
           unité: €HT
+          note: "Source : Observatoire SYNASAV 2023, coût annuel des réparations d'une chaudière gaz individuelle"
         investissement équipement:
           produit:
             - variations:
                 - si: gaz indiv sans cond . installation . puissance retenue <= 12
-                  alors: 2660
+                  alors: 3200
                 - si: gaz indiv sans cond . installation . puissance retenue <= 20
-                  alors: 2810
+                  alors: 3380
                 - si: gaz indiv sans cond . installation . puissance retenue <= 25
-                  alors: 2920
+                  alors: 3502
                 - si: gaz indiv sans cond . installation . puissance retenue <= 30
-                  alors: 3220
-                - sinon: 3620
+                  alors: 3740
+                - sinon: 4220
             - 1 + investissement . TVA
           unité: €TTC
-          note: 'Source : ELCIMAI 2024'
+          note: 'Source : Atlantic catalogue grand public 2025-2026 (https://documents.atlantic.fr/Atlantic-Catalogue-Grand-Public-2025-2026/144/#zoom=true)'
         petit entretien P2:
           par défaut: 143
           unité: €HT/an
+          note: "Source : Observatoire SYNASAV 2023, coût annuel des réparations d'une chaudière gaz individuelle"
         rendement chaudière:
           valeur: 75%
           unité: '%'
@@ -511,49 +518,69 @@ gaz coll avec cond:
           valeur: 0.0970
           unité: Nm3/kWh PCI
         durée de vie:
-          valeur: 22
+          variations:
+            - si: installation . puissance retenue < 500
+              alors: 20
+            - si: installation . puissance retenue < 1000
+              alors: 25
+            - sinon: 30
           unité: an
+          note: "Source : ADEME, Coûts des EnR&R en France, édition 2026 (sous-jacents LCOE production de chaleur), §9.2 Solutions collectives, tertiaires et industrielles : durée de vie 20 ans (moins de 500 kW), 25 ans (500 kW à 1 MW), 30 ans (plus de 1 MW)."
         gros entretien P3:
           par défaut: 1.72 / 100
           unité: €HT/€d'investissment # %
+        coût unitaire:
+          titre: Coût d'investissement des chaudières gaz par tranche de puissance
+          note: 'Source : ADEME — Coûts des EnR&R | Édition 2026'
+        coût unitaire moins de 500 kW:
+          valeur: 111
+          unité: €HTVA/kW
+        coût unitaire 500 kW à 1 MW:
+          valeur: 64
+          unité: €HTVA/kW
+        coût unitaire 1 MW à 3 MW:
+          valeur: 49
+          unité: €HTVA/kW
+        coût unitaire plus de 3 MW:
+          valeur: 38
+          unité: €HTVA/kW
+        coût unitaire applicable:
+          variations:
+            - si: gaz coll avec cond . installation . puissance retenue < 500
+              alors: coût unitaire moins de 500 kW
+              unité: €HTVA/kW
+            - si: gaz coll avec cond . installation . puissance retenue < 1000
+              alors: coût unitaire 500 kW à 1 MW
+              unité: €HTVA/kW
+            - si: gaz coll avec cond . installation . puissance retenue <= 3000
+              alors: coût unitaire 1 MW à 3 MW
+              unité: €HTVA/kW
+            - sinon: coût unitaire plus de 3 MW
+              unité: €HTVA/kW
+        coefficient TVA:
+          valeur: 1 + investissement . TVA
+          unité: €TTC/€HTVA
         investissement équipement:
           produit:
-            - variations:
-                - si: gaz coll avec cond . installation . puissance retenue <= 35
-                  alors: 4800
-                - si: gaz coll avec cond . installation . puissance retenue <= 120
-                  alors: 15000
-                - si: gaz coll avec cond . installation . puissance retenue <= 200
-                  alors: 25000
-                - si: gaz coll avec cond . installation . puissance retenue <= 300
-                  alors: 37500
-                - si: gaz coll avec cond . installation . puissance retenue <= 400
-                  alors: 40000
-                - si: gaz coll avec cond . installation . puissance retenue <= 500
-                  alors: 45000
-                - si: gaz coll avec cond . installation . puissance retenue <= 600
-                  alors: 52335
-                - si: gaz coll avec cond . installation . puissance retenue <= 700
-                  alors: 61058
-                - si: gaz coll avec cond . installation . puissance retenue <= 800
-                  alors: 69780
-                - si: gaz coll avec cond . installation . puissance retenue <= 900
-                  alors: 78503
-                - si: gaz coll avec cond . installation . puissance retenue <= 1000
-                  alors: 87225
-                - si: gaz coll avec cond . installation . puissance retenue <= 1250
-                  alors: 109031
-                - si: gaz coll avec cond . installation . puissance retenue <= 1500
-                  alors: 130838
-                - si: gaz coll avec cond . installation . puissance retenue <= 1750
-                  alors: 152644
-                - sinon: 174450
-            - 1 + investissement . TVA
+            - gaz coll avec cond . installation . puissance retenue
+            - coût unitaire applicable
+            - coefficient TVA
           unité: €TTC
-          note: 'Source : ELCIMAI 2024 et Atlantic 2024'
+          note: 'Source : ADEME — Coûts des EnR&R | Édition 2026'
         petit entretien P2:
-          par défaut: 7.00 * (1 + investissement . TVA petit entretien P2)
-          unité: €TTC/MWh
+          par défaut:
+            produit:
+              - variations:
+                  - si: installation . puissance retenue < 500
+                    alors: 23
+                  - si: installation . puissance retenue < 1000
+                    alors: 9
+                  - si: installation . puissance retenue <= 3000
+                    alors: 14
+                  - sinon: 4
+              - 1 + investissement . TVA petit entretien P2
+          unité: €TTC/kW
+          note: "Source : ADEME, Coûts des EnR&R en France, édition 2026 (sous-jacents LCOE production de chaleur), §9.2 Solutions collectives, tertiaires et industrielles, exploitation fixe 2025 : 23 €HTVA/kW/an (moins de 500 kW), 9 (500 kW à 1 MW), 14 (1 à 3 MW), 4 (plus de 3 MW). L'ancienne valeur (9 €/MWh) reprenait la tranche 500 kW à 1 MW dans la mauvaise unité. Hypothèse : le gros entretien (P3) est compté à part."
         rendement chaudière ECS:
           valeur: 86%
           unité: '%'
@@ -657,6 +684,7 @@ gaz coll avec cond:
             - combustibles . gaz . consommation collectif
             - installation . consommation combustible chaleur
             - 1 / ratios . conso combustible
+            - combustibles . gaz . rapport PCS PCI
           unité: €TTC/an
         P1 auxiliaires: *couts-p1-auxiliaires
         P1 ballon ECS: *couts-p1-ballon-ecs
@@ -665,8 +693,7 @@ gaz coll avec cond:
         petit entretien P2: &couts-petit-entretien-p2-coll
           produit:
             - ratios . petit entretien P2
-            - (besoins . chauffage par logement + besoins . ECS par logement)
-            - bâtiment . nombre de logements / 1000
+            - installation . puissance retenue
           unité: €TTC/an
         gros entretien P3: &couts-gros-entretien-p3-coll
           produit:
@@ -739,49 +766,66 @@ gaz coll sans cond:
           valeur: 0.0970
           unité: Nm3/kWh PCI
         durée de vie:
-          valeur: 22
+          variations:
+            - si: installation . puissance retenue < 500
+              alors: 20
+            - si: installation . puissance retenue < 1000
+              alors: 25
+            - sinon: 30
           unité: an
+          note: "Source : ADEME, Coûts des EnR&R en France, édition 2026 (sous-jacents LCOE production de chaleur), §9.2 Solutions collectives, tertiaires et industrielles : durée de vie 20 ans (moins de 500 kW), 25 ans (500 kW à 1 MW), 30 ans (plus de 1 MW)."
         gros entretien P3:
           par défaut: 1.72 / 100
           unité: €HT/€d'investissment # %
+        coût unitaire:
+          titre: Coût d'investissement des chaudières gaz par tranche de puissance
+          note: 'Source : ADEME — Coûts des EnR&R | Édition 2026'
+        coût unitaire moins de 500 kW:
+          valeur: 111
+          unité: €HTVA/kW
+        coût unitaire 500 kW à 1 MW:
+          valeur: 64
+          unité: €HTVA/kW
+        coût unitaire 1 MW à 3 MW:
+          valeur: 49
+          unité: €HTVA/kW
+        coût unitaire plus de 3 MW:
+          valeur: 38
+          unité: €HTVA/kW
+        coût unitaire applicable:
+          variations:
+            - si: gaz coll sans cond . installation . puissance retenue < 500
+              alors: coût unitaire moins de 500 kW
+            - si: gaz coll sans cond . installation . puissance retenue < 1000
+              alors: coût unitaire 500 kW à 1 MW
+            - si: gaz coll sans cond . installation . puissance retenue <= 3000
+              alors: coût unitaire 1 MW à 3 MW
+            - sinon: coût unitaire plus de 3 MW
+          unité: €HTVA/kW
+        coefficient TVA:
+          valeur: 1 + investissement . TVA
+          unité: €TTC/€HTVA
         investissement équipement:
           produit:
-            - variations:
-                - si: gaz coll sans cond . installation . puissance retenue <= 35
-                  alors: 4800
-                - si: gaz coll sans cond . installation . puissance retenue <= 120
-                  alors: 15000
-                - si: gaz coll sans cond . installation . puissance retenue <= 200
-                  alors: 25000
-                - si: gaz coll sans cond . installation . puissance retenue <= 300
-                  alors: 37500
-                - si: gaz coll sans cond . installation . puissance retenue <= 400
-                  alors: 40000
-                - si: gaz coll sans cond . installation . puissance retenue <= 500
-                  alors: 45000
-                - si: gaz coll sans cond . installation . puissance retenue <= 600
-                  alors: 52335
-                - si: gaz coll sans cond . installation . puissance retenue <= 700
-                  alors: 61058
-                - si: gaz coll sans cond . installation . puissance retenue <= 800
-                  alors: 69780
-                - si: gaz coll sans cond . installation . puissance retenue <= 900
-                  alors: 78503
-                - si: gaz coll sans cond . installation . puissance retenue <= 1000
-                  alors: 87225
-                - si: gaz coll sans cond . installation . puissance retenue <= 1250
-                  alors: 109031
-                - si: gaz coll sans cond . installation . puissance retenue <= 1500
-                  alors: 130838
-                - si: gaz coll sans cond . installation . puissance retenue <= 1750
-                  alors: 152644
-                - sinon: 174450
-            - 1 + investissement . TVA
+            - gaz coll sans cond . installation . puissance retenue
+            - coût unitaire applicable
+            - coefficient TVA
           unité: €TTC
-          note: 'Source : ELCIMAI 2024'
+          note: 'Source : ADEME — Coûts des EnR&R | Édition 2026'
         petit entretien P2:
-          par défaut: 7.00 * (1 + investissement . TVA petit entretien P2)
-          unité: €TTC/MWh
+          par défaut:
+            produit:
+              - variations:
+                  - si: installation . puissance retenue < 500
+                    alors: 23
+                  - si: installation . puissance retenue < 1000
+                    alors: 9
+                  - si: installation . puissance retenue <= 3000
+                    alors: 14
+                  - sinon: 4
+              - 1 + investissement . TVA petit entretien P2
+          unité: €TTC/kW
+          note: "Source : ADEME, Coûts des EnR&R en France, édition 2026 (sous-jacents LCOE production de chaleur), §9.2 Solutions collectives, tertiaires et industrielles, exploitation fixe 2025 : 23 €HTVA/kW/an (moins de 500 kW), 9 (500 kW à 1 MW), 14 (1 à 3 MW), 4 (plus de 3 MW). L'ancienne valeur (9 €/MWh) reprenait la tranche 500 kW à 1 MW dans la mauvaise unité. À vérifier : ces OPEX ADEME couvrent-ils aussi le gros entretien (P3), compté à part ?"
         rendement chaudière:
           valeur: 73%
           unité: '%'
@@ -856,11 +900,11 @@ gaz coll sans cond:
 
         P1 abonnement: *couts-p1-abonnement-coll
         P1 consommation:
-          P1 consommation:
           produit:
             - combustibles . gaz . consommation collectif
             - installation . consommation combustible chaleur
             - 1 / ratios . conso combustible
+            - combustibles . gaz . rapport PCS PCI
           unité: €TTC/an
         P1 auxiliaires: *couts-p1-auxiliaires
         P1 ballon ECS: *couts-p1-ballon-ecs

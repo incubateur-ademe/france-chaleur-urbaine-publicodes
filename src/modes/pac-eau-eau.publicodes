@@ -22,21 +22,24 @@ PAC eau-eau indiv:
         gros entretien P3:
           par défaut: 134 * (1 + investissement . TVA gros entretien P3)
           unité: €TTC/MWh
+          note: "Source : Observatoire SYNASAV 2023, coût annuel des réparations d'une pompe à chaleur aérothermique, concidéré identique pour une PAC eau/eau"
+
         investissement équipement:
           produit:
             - PAC eau-eau indiv . ratios . coût équipement au kW
             - PAC eau-eau indiv . installation . puissance retenue
-            - 1 + investissement . TVA
+            - 1 + investissement . TVA réduite
         petit entretien P2:
           par défaut: 199 * (1 + investissement . TVA petit entretien P2)
           unité: €TTC/MWh
+          note: "Source : Observatoire SYNASAV 2023, coût annuel de l'entretien d'une pompe à chaleur aérothermique, concidéré identique pour une PAC eau/eau"
         puissance unitaire:
           valeur: 8
 
         coût équipement au kW:
-            valeur: 1818
+            valeur: 2208
             unité: €HT/kW
-            note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2022 (données 2020) — https://librairie.ademe.fr/energies/7941-evolution-des-couts-des-energies-renouvelables-et-de-recuperation-entre-2012-et-2022-synthese-9791029724978.html (page de la dernière édition, janv. 2025)"
+            note: "Source : ADEME — Coûts des EnR&R en France, édition 2026 (données 2025), PAC eau glycolée/eau sur capteurs horizontaux, 7-8 kWth : PAC 18 969 €TTC (TVA 5,5 %) + terrassement 5 984 €TTC (TVA 20 %), matériel et pose compris, ramené à 8 kW. Divisé par 1,3 car le comparateur ajoute 30 % de pose."
     annuité: &annuite-pac-eau-eau
       description: Annuité pour 1 € investi sur la durée de vie de l'équipement (fonction Excel PMT)
       variations:
@@ -75,6 +78,7 @@ PAC eau-eau indiv:
           toutes ces conditions:
             - ecs . production
             - puissance ECS <= 0
+
         volume du ballon ECS: &inst-volume-du-ballon-ecs
           variations:
             - si:
@@ -103,7 +107,7 @@ PAC eau-eau indiv:
             - sinon: 0
           unité: kWh/an
         consommation combustible chaleur:
-          formule: (besoins . chauffage par logement + besoins . ECS par logement) / ratios . SCOP capteurs horizontaux
+          formule: (besoins . chauffage par logement) / ratios . SCOP capteurs horizontaux
           unité: kWh elec
         consommation combustible froid: &inst-consommation-combustible-froid
           formule: 0
@@ -178,28 +182,40 @@ PAC eau-eau indiv:
                 - sinon: 0
             - combustibles . électricité . abonnement individuel
           unité: €TTC/an
+        
         P1 consommation:
           produit:
             - combustibles . électricité . consommation individuel
             - installation . consommation combustible chaleur
           unité: €TTC/an
+
         P1 auxiliaires:
           produit:
             - combustibles . électricité . consommation individuel
             - installation . consommation auxiliaire
           unité: €TTC/an
+
+        P1 ECS par mode de chauffage:
+          applicable si : ecs . type de production = 'Avec équipement chauffage'
+          produit:
+            - combustibles . électricité . consommation individuel
+            - besoins . ECS par logement
+            - 1 / ratios . SCOP capteurs horizontaux
+
         P1 ballon ECS: &couts-p1-ballon-ecs
-          applicable si: installation . consommation chauffe-eau électrique >= 0
+          applicable si: installation . consommation chauffe-eau électrique > 0
           produit:
             - combustibles . électricité . consommation individuel
             - installation . consommation chauffe-eau électrique
           unité: €TTC/an
+
         P1 chauffe-eau solaire: &couts-p1-chauffe-eau-solaire
-          applicable si: installation . appoint chauffe-eau solaire >= 0
+          applicable si: installation . appoint chauffe-eau solaire > 0
           produit:
             - combustibles . électricité . consommation individuel
             - installation . appoint chauffe-eau solaire
           unité: €TTC/an
+
         P1 froid: &couts-p1-froid
           variations:
             - si:
@@ -209,7 +225,7 @@ PAC eau-eau indiv:
               alors: réseau de froid . coûts . P1 froid
             - sinon:
                 produit:
-                  - combustibles . électricité . consommation collectif
+                  - combustibles . électricité . consommation individuel
                   - installation . consommation groupe froid
           unité: €TTC/an
         petit entretien P2:
@@ -222,7 +238,7 @@ PAC eau-eau indiv:
         gros entretien P3 par logement tertiaire: gros entretien P3
     aides:
       avec:
-        ma prime rénov:
+        ma prime rénov barème:
           variations:
             - si:
                 toutes ces conditions:
@@ -239,25 +255,38 @@ PAC eau-eau indiv:
                   - aides . éligibilité . éligible ma prime rénov
                   - aides . éligibilité . ressources du ménage = "Intermédiaire"
               alors: 6000 €
+            - sinon: 0 €
           unité: €
-          note: "Source : MaPrimeRénov' 2024 | Service-Public.fr — https://www.service-public.gouv.fr/particuliers/vosdroits/F35083"
+          note: "Source : MaPrimeRénov' par geste 2026, PAC eau-eau (inchangée après le décret n° 2026-822 du 25 août 2026) — 11 000 / 9 000 / 6 000 €, dépense plafonnée à 18 000 €"
+        option forfait coup de pouce:
+          toutes ces conditions:
+            - aides . éligibilité . éligible coup de pouce
+            - aides . coup de pouce PAC eau-eau avec forfait > ma prime rénov barème + aides . coup de pouce PAC eau-eau
+          note: "Depuis le 11/12/2026, le ménage choisit entre MaPrimeRénov' + Coup de pouce, ou le Coup de pouce avec forfait seul (non cumulable avec MaPrimeRénov'). L'outil retient la formule la plus avantageuse."
+        ma prime rénov:
+          variations:
+            - si: option forfait coup de pouce
+              alors: 0 €
+            - sinon: ma prime rénov barème
+          unité: €
         coup de pouce:
           variations:
-            - si:
-                toutes ces conditions:
-                  - aides . éligibilité . éligible coup de pouce
-                  - aides . éligibilité . ressources du ménage = 'Modeste'
-              alors: 5000 €
-            - si:
-                toutes ces conditions:
-                  - aides . éligibilité . éligible coup de pouce
-                  - aides . éligibilité . ressources du ménage != 'Modeste'
-              alors: 5000 €
+            - si: option forfait coup de pouce
+              alors: aides . coup de pouce PAC eau-eau avec forfait
+            - si: aides . éligibilité . éligible coup de pouce
+              alors: aides . coup de pouce PAC eau-eau
+            - sinon: 0 €
           unité: €
-          note: 'Montant minimal de la prime - Source : Prime "Coup de pouce chauffage" | Service-Public.fr — https://www.ecologie.gouv.fr/politiques-publiques/coup-pouce-chauffage (dispositif réformé au 01/01/2026, montants planchers supprimés)'
+          note: "Coup de pouce Chauffage : prime CEE BAR-TH-172 bonifiée (× 5, ou × 3 pour les ménages modestes), avec ou sans forfait selon la formule retenue."
         CEE:
-          formule: 0
+          variations:
+            - si: aides . éligibilité . éligible coup de pouce
+              alors: 0 €
+            - si: aides . éligibilité . éligible CEE
+              alors: aides . CEE . BAR-TH-172 PAC eau-eau * aides . valeur CEE
+            - sinon: 0 €
           unité: €
+          note: "Prime CEE classique (fiche BAR-TH-172). Mise à 0 quand le Coup de pouce s'applique : il remplace la prime CEE classique, il ne s'y ajoute pas."
         total:
           variations:
             - si: aides . éligibilité . prise en compte des aides
@@ -299,6 +328,7 @@ PAC eau-eau indiv:
         P1prime: coûts . P1 auxiliaires + climatisation additionnelle . surcoût P1 auxiliaires
         P1ECS: &bilan-p1ecs
           le maximum de:
+            - coûts . P1 ECS par mode de chauffage
             - coûts . P1 ballon ECS
             - coûts . P1 chauffe-eau solaire
         P1Consofroid: coûts . P1 froid
@@ -370,25 +400,35 @@ PAC eau-eau coll:
           somme:
             - 5
             - pac . température émetteurs delta
-        durée de vie: PAC eau-eau indiv . ratios . durée de vie  # valeur partagée entre variantes
+        durée de vie:
+          valeur: 25
+          unité: an
+          note: "Source : ADEME, Coûts des EnR&R en France, édition 2026 (sous-jacents LCOE production de chaleur), §6.2 Géothermie de surface collective tertiaire, PAC sur champ de sondes : durée de vie des PAC 25 ans (AFPG 2024)."
         gros entretien P3:
           par défaut: 1.72 / 100
           unité: €HT/€d'investissment
         petit entretien P2:
-          par défaut: 9.8 *  (1 + investissement . TVA petit entretien P2)
-          unité: €TTC/MWh
+          par défaut: 4.8 *  (1 + investissement . TVA petit entretien P2)
+          unité: €TTC/kW
+          note: "Source : ADEME, Coûts des EnR&R en France, édition 2026 (sous-jacents LCOE production de chaleur), §6.2, PAC 40 à 130 kW et 250 kW sur champ de sondes : exploitation fixe 4,8 €HTVA/kW/an en 2025. L'ancienne valeur (26) était celle de la PAC sur aquifère superficiel."
         puissance unitaire:
           valeur: 46.52
 
+        coût total au kW:
+          valeur: 4746
+          unité: €HT/kW
+          note: "Source : ADEME — Coûts des EnR&R en France, édition 2026 (données 2025), PAC géothermiques collectives 40 à 130 kW sur champ de sondes : coût total PAC + captage, moyenne des projets Fonds Chaleur 2025, pose comprise, hors appoint."
+        part PAC dans le coût total:
+          valeur: 1323 / 2700
+          note: "Répartition PAC / captage de l'ADEME édition 2022 (1 323 et 1 377 €HT/kW), l'édition 2026 ne donnant que le coût total."
         coût au kW hors captage:
-            valeur: 1323
-            unité: €HT/kW
-            note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2022 (données 2020) — https://librairie.ademe.fr/energies/7941-evolution-des-couts-des-energies-renouvelables-et-de-recuperation-entre-2012-et-2022-synthese-9791029724978.html (page de la dernière édition, janv. 2025)"
-
+          valeur: coût total au kW * part PAC dans le coût total / 1.3
+          unité: €HT/kW
+          note: "Part PAC du coût ADEME 2026, divisée par 1,3 car le comparateur ajoute 30 % de pose sur la PAC (bilan . P4 PAC)."
         coût au kW captage champ de sondes:
-            valeur: 1377
-            unité: €HT/kW
-            note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2022 (données 2020) — https://librairie.ademe.fr/energies/7941-evolution-des-couts-des-energies-renouvelables-et-de-recuperation-entre-2012-et-2022-synthese-9791029724978.html (page de la dernière édition, janv. 2025)"
+          valeur: coût total au kW * (1 - part PAC dans le coût total)
+          unité: €HT/kW
+          note: "Part captage du coût ADEME 2026 (pas de pose ajoutée par le comparateur sur les forages)."
 
         investissement hors captage:
             produit:
@@ -414,15 +454,20 @@ PAC eau-eau coll:
               - PAC eau-eau coll . ratios . investissement captage champ de sondes
             note: 'Coût total, pendant collectif de PAC eau-eau indiv . ratios . investissement équipement — affiché par la page paramètres du front'
 
+        coût total au kW gamme 250:
+          valeur: 3602
+          unité: €HT/kW
+          note: "Source : ADEME — Coûts des EnR&R en France, édition 2026 (données 2025), PAC géothermique collective 250 kW sur champ de sondes : coût total PAC + captage, 13 projets Fonds Chaleur 2023-2025, pose comprise, hors appoint."
+        part PAC dans le coût total gamme 250:
+          valeur: 504 / 1625
+          note: "Répartition PAC / captage de l'ADEME édition 2022 (504 et 1 121 €HT/kW), l'édition 2026 ne donnant que le coût total."
         coût au kW hors captage gamme 250:
-          valeur: 504
+          valeur: coût total au kW gamme 250 * part PAC dans le coût total gamme 250 / 1.3
           unité: €HT/kW
-          note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2022 (données 2020) — https://librairie.ademe.fr/energies/7941-evolution-des-couts-des-energies-renouvelables-et-de-recuperation-entre-2012-et-2022-synthese-9791029724978.html (page de la dernière édition, janv. 2025)"
-
         coût au kW captage champ de sondes gamme 250:
-          valeur: 1121
+          valeur: coût total au kW gamme 250 * (1 - part PAC dans le coût total gamme 250)
           unité: €HT/kW
-          note: "Source : ADEME, Coûts des énergies renouvelables et de récupération en France, édition 2022 (données 2020) — https://librairie.ademe.fr/energies/7941-evolution-des-couts-des-energies-renouvelables-et-de-recuperation-entre-2012-et-2022-synthese-9791029724978.html (page de la dernière édition, janv. 2025)"
+
     annuité: *annuite-pac-eau-eau
     annuité puits:
       description: Annuité pour 1 € investi sur la durée de vie des puits géothermiques (fonction Excel PMT)
@@ -430,6 +475,7 @@ PAC eau-eau coll:
         - si: amortissement . taux actualisation != 0
           alors: amortissement . taux actualisation * ((1 + amortissement . taux actualisation) ** ratios . durée de vie puits géothermiques) / ((1 + amortissement . taux actualisation) ** ratios . durée de vie puits géothermiques - 1)
         - sinon: 1 / ratios . durée de vie puits géothermiques
+
     installation:
       avec:
         production eau chaude sanitaire: ecs . production
@@ -452,20 +498,15 @@ PAC eau-eau coll:
         volume du ballon ECS: *inst-volume-du-ballon-ecs
         consommation chauffe-eau électrique: *inst-consommation-chauffe-eau-electrique
         appoint chauffe-eau solaire: *inst-appoint-chauffe-eau-solaire
-        consommation combustible chaleur:
+        consommation combustible chauffage:
           produit:
-            - somme:
-                - besoins . chauffage par logement
-                - variations:
-                    - si: ecs . type de production = 'Avec équipement chauffage'
-                      alors: besoins . ECS par logement
-                    - sinon: 0
-            - 1 / ratios . SCOP champ de sondes
+              - besoins . chauffage par logement
+              - 1 / ratios . SCOP champ de sondes
           unité: kWh elec
+        consommation combustible chaleur: consommation combustible chauffage + besoins . ECS par logement
         consommation combustible froid: *inst-consommation-combustible-froid
         consommation auxiliaire: *inst-consommation-auxiliaire
         consommation hors électricité: *inst-consommation-hors-electricite
-        consommation électricité: *inst-consommation-electricite
         consommation groupe froid: climatisation additionnelle . consommation groupe froid
     coûts:
       avec:
@@ -509,24 +550,55 @@ PAC eau-eau coll:
                 - sinon: 0
             - combustibles . électricité . abonnement collectif / bâtiment . nombre de logements
           unité: €TTC/an
+
         P1 consommation:
           produit:
-            - combustibles . électricité . consommation collectif
-            - installation . consommation combustible chaleur
+            - combustibles . électricité . tarif collectif . chauffage
+            - installation . consommation combustible chauffage
           unité: €TTC/an
+    
+        P1 ECS par mode de chauffage:
+          applicable si : ecs . type de production = 'Avec équipement chauffage'
+          produit:
+            - combustibles . électricité . tarif collectif . ECS
+            - besoins . ECS par logement
+            - 1 / ratios . SCOP champ de sondes
+
+        P1 chauffage:
+          produit:
+            - combustibles . électricité . tarif collectif . chauffage
+            - besoins . chauffage par logement
+            - 1 / ratios . SCOP champ de sondes          
+        
+        P1 froid:
+          produit:
+            - combustibles . électricité . tarif collectif . froid
+            - installation . consommation combustible froid
+          unité: €TTC/an
+      
         P1 auxiliaires:
           produit:
-            - combustibles . électricité . consommation collectif
+            - combustibles . électricité . tarif collectif . chauffage
             - installation . consommation auxiliaire
           unité: €TTC/an
-        P1 ballon ECS: *couts-p1-ballon-ecs
-        P1 chauffe-eau solaire: *couts-p1-chauffe-eau-solaire
-        P1 froid: *couts-p1-froid
+
+        P1 ballon ECS:
+          applicable si: installation . consommation chauffe-eau électrique > 0
+          produit:
+            - combustibles . électricité . tarif collectif . ECS
+            - besoins . ECS par logement
+  
+        P1 chauffe-eau solaire:
+          applicable si: installation . appoint chauffe-eau solaire > 0
+          produit:
+            - combustibles . électricité . tarif collectif . ECS
+            - installation . appoint chauffe-eau solaire
+          unité: €TTC/an
+  
         petit entretien P2:
             produit:
               - ratios . petit entretien P2
-              - (besoins . chauffage par logement + besoins . ECS par logement + besoins . climatisation par logement)
-              - bâtiment . nombre de logements / 1000
+              - PAC eau-eau coll . installation . puissance retenue
             unité: €TTC/an
         gros entretien P3:
             produit:

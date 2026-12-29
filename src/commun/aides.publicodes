@@ -42,58 +42,75 @@ aides:
           # alias Calculs économiques B93
           par défaut: oui
 
+        précarité énergétique:
+          toutes ces conditions:
+            - aides . éligibilité . particulier
+            - bâtiment . type = 'résidentiel'
+            - une de ces conditions:
+                - aides . éligibilité . ressources du ménage = 'Très modeste'
+                - aides . éligibilité . ressources du ménage = 'Modeste'
+          note: "Depuis le 16/11/2026 (arrêté du 5 novembre 2026), un ménage est en précarité énergétique au sens des CEE s'il appartient aux déciles de revenus 1 à 5, soit les catégories très modeste et modeste."
+
     valeur CEE:
       par défaut:
         variations:
-          - si: aides . éligibilité . ressources du ménage = "Très modeste"
+          - si: aides . éligibilité . précarité énergétique
             alors: aides . CEE . prix moyen ménage précaire
           - sinon: aides . CEE . prix moyen autre ménage
       unité: €/kWh cumac
-      note: "Source : Registre national des CEE (EMMY), prix moyen pondéré mensuel — https://www.emmy.fr/public/donnees-mensuelles"
+      note: "Source : Registre national des CEE (EMMY), prix moyen pondéré mensuel — https://www.emmy.fr/public/donnees-mensuelles. Depuis le 16/11/2026 (arrêté du 5 novembre 2026), les ménages modestes sont aussi en précarité énergétique : ils reçoivent des CEE « précarité »."
 
     # Certificats d'économie d'énergie
     CEE:
       avec:
         prix moyen ménage précaire:
-          valeur: 0.001159
+          valeur: 0.01771
           unité: €/kWh cumac
-          note: "Source : Registre national des CEE (EMMY), prix moyen pondéré mensuel — https://www.emmy.fr/public/donnees-mensuelles"
+          note: "Source : Registre national des CEE (EMMY), prix moyen pondéré de novembre 2026 (17,71 €/MWh cumac) — https://www.emmy.fr/public/donnees-mensuelles"
         prix moyen autre ménage:
-          valeur: 0.00688
+          valeur: 0.00888
           unité: €/kWh cumac
-          note: "Source : Registre national des CEE (EMMY), prix moyen pondéré mensuel — https://www.emmy.fr/public/donnees-mensuelles"
+          note: "Source : Registre national des CEE (EMMY), prix moyen pondéré de novembre 2026 (8,88 €/MWh cumac) — https://www.emmy.fr/public/donnees-mensuelles"
 
-        # Résidentiel
-        barème FCU résidentiel inf 125:
-          valeur: 12000000
-          unité: kWh cumac
-          note: "Source : Gouvernement 2024 — https://www.ecologie.gouv.fr/politiques-publiques/coup-pouce-chauffage-batiments-residentiels-collectifs-tertiaires"
-        barème FCU résidentiel sup 125 variable:
-          valeur: 77000
-          # QUESTION : est-ce appartement = logement ? pour harmoniser les unités vers logement
+        # Résidentiel (barème 2026)
+        barème FCU résidentiel inf 125 variable:
+          valeur: 24000
           unité: kWh cumac/logement
-          note: "Source : Gouvernement 2024 — https://www.ecologie.gouv.fr/politiques-publiques/coup-pouce-chauffage-batiments-residentiels-collectifs-tertiaires"
-        barème FCU résidentiel sup 125 fixe:
-          valeur: 2300000
+          note: "Source : Coup de pouce Chauffage des bâtiments résidentiels collectifs et tertiaires, opérations engagées à partir du 1er janvier 2026 (arrêté du 27 décembre 2025), BAR-TH-137 réseau efficace : 24 000 × N + 9 000 000 kWh cumac par sous-station jusqu'à 125 logements, 54 000 × N + 5 200 000 au-delà — https://www.ecologie.gouv.fr/politiques-publiques/coup-pouce-chauffage-batiments-residentiels-collectifs-tertiaires"
+        barème FCU résidentiel inf 125 fixe:
+          valeur: 9000000
           unité: kWh cumac
-          note: "Source : Gouvernement 2024 — https://www.ecologie.gouv.fr/politiques-publiques/coup-pouce-chauffage-batiments-residentiels-collectifs-tertiaires"
+          note: "Source : Coup de pouce Chauffage des bâtiments résidentiels collectifs et tertiaires, opérations engagées à partir du 1er janvier 2026 (arrêté du 27 décembre 2025), BAR-TH-137 réseau efficace : 24 000 × N + 9 000 000 kWh cumac par sous-station jusqu'à 125 logements, 54 000 × N + 5 200 000 au-delà — https://www.ecologie.gouv.fr/politiques-publiques/coup-pouce-chauffage-batiments-residentiels-collectifs-tertiaires"
+        barème FCU résidentiel sup 125 variable:
+          valeur: 54000
+          unité: kWh cumac/logement
+          note: "Source : Coup de pouce Chauffage des bâtiments résidentiels collectifs et tertiaires, opérations engagées à partir du 1er janvier 2026 (arrêté du 27 décembre 2025), BAR-TH-137 réseau efficace : 24 000 × N + 9 000 000 kWh cumac par sous-station jusqu'à 125 logements, 54 000 × N + 5 200 000 au-delà — https://www.ecologie.gouv.fr/politiques-publiques/coup-pouce-chauffage-batiments-residentiels-collectifs-tertiaires"
+        barème FCU résidentiel sup 125 fixe:
+          valeur: 5200000
+          unité: kWh cumac
+          note: "Source : Coup de pouce Chauffage des bâtiments résidentiels collectifs et tertiaires, opérations engagées à partir du 1er janvier 2026 (arrêté du 27 décembre 2025), BAR-TH-137 réseau efficace : 24 000 × N + 9 000 000 kWh cumac par sous-station jusqu'à 125 logements, 54 000 × N + 5 200 000 au-delà — https://www.ecologie.gouv.fr/politiques-publiques/coup-pouce-chauffage-batiments-residentiels-collectifs-tertiaires"
         facteur correctif RCU:
           valeur: 75
           unité: '%'
           note: 'Source : FCU'
 
-        # Tertiaire
-        # Source à documenter (vraisemblablement le même barème gouvernemental 2024
-        # que le résidentiel).
-        barème FCU tertiaire inf 7500:
-          valeur: 11000000
+        # Tertiaire (barème 2026)
+        barème FCU tertiaire inf 7500 variable:
+          valeur: 200
           unité: kWh cumac/m2
-        barème FCU tertiaire sup 7500 variable:
-          valeur: 1070
-          unité: kWh cumac/m2
-        barème FCU tertiaire sup 7500 fixe:
-          valeur: 2300000
+          note: "Source : Coup de pouce Chauffage, opérations engagées à partir du 1er janvier 2026, BAT-TH-127 : 200 × S + 9 500 000 kWh cumac jusqu'à 7 500 m², 800 × S + 5 000 000 au-delà — fiche Dalkia BAT-TH-127, janvier 2026 ; à confirmer dans l'arrêté du 27 décembre 2025."
+        barème FCU tertiaire inf 7500 fixe:
+          valeur: 9500000
           unité: kWh cumac
+          note: "Source : Coup de pouce Chauffage, opérations engagées à partir du 1er janvier 2026, BAT-TH-127 : 200 × S + 9 500 000 kWh cumac jusqu'à 7 500 m², 800 × S + 5 000 000 au-delà — fiche Dalkia BAT-TH-127, janvier 2026 ; à confirmer dans l'arrêté du 27 décembre 2025."
+        barème FCU tertiaire sup 7500 variable:
+          valeur: 800
+          unité: kWh cumac/m2
+          note: "Source : Coup de pouce Chauffage, opérations engagées à partir du 1er janvier 2026, BAT-TH-127 : 200 × S + 9 500 000 kWh cumac jusqu'à 7 500 m², 800 × S + 5 000 000 au-delà — fiche Dalkia BAT-TH-127, janvier 2026 ; à confirmer dans l'arrêté du 27 décembre 2025."
+        barème FCU tertiaire sup 7500 fixe:
+          valeur: 5000000
+          unité: kWh cumac
+          note: "Source : Coup de pouce Chauffage, opérations engagées à partir du 1er janvier 2026, BAT-TH-127 : 200 × S + 9 500 000 kWh cumac jusqu'à 7 500 m², 800 × S + 5 000 000 au-delà — fiche Dalkia BAT-TH-127, janvier 2026 ; à confirmer dans l'arrêté du 27 décembre 2025."
 
         BAR-TH-171 PAC air-eau:
           produit:
@@ -148,14 +165,120 @@ aides:
                 - si: climat . zone = 'H3'
                   alors: 0.7
 
+ 
+        BAR-TH-172 PAC eau-eau:
+          produit:
+            - montant
+            - facteur correctif selon la surface chauffée
+            - facteur correctif selon la zone géographique
+          unité: kWh cumac
+          note: "Source : fiche CEE BAR-TH-172 vA82-5 (PAC eau/eau ou eau glycolée/eau, maisons individuelles existantes), en vigueur au 01/09/2026"
+          avec:
+            montant:
+              variations:
+                - si: bâtiment . appartement ou maison = 'Appartement'
+                  alors: 0
+                - si: efficacité énergétique saisonnière < 111%
+                  alors: 0
+                - si: efficacité énergétique saisonnière < 170%
+                  alors: 101400
+                - sinon: 119400
+              unité: kWh cumac
+            efficacité énergétique saisonnière:
+              par défaut: PAC eau-eau indiv . ratios . SCOP capteurs horizontaux / 2.5
+              unité: '%'
+            facteur correctif selon la surface chauffée:
+              variations:
+                - si: bâtiment . surface tertiaire < 70
+                  alors: 0.5
+                - si: bâtiment . surface tertiaire < 90
+                  alors: 0.7
+                - sinon: 1
+            facteur correctif selon la zone géographique: aides . CEE . BAR-TH-171 PAC air-eau . facteur correctif selon la zone géographique
+
         ratio chauffe-eau solaire collectif:
           valeur: 0.196
 
+    coup de pouce PAC:
+      description: Paramètres communs du Coup de pouce Chauffage des PAC air/eau (BAR-TH-171) et eau/eau (BAR-TH-172)
+      avec:
+        coefficient:
+          variations:
+            - si: aides . éligibilité . ressources du ménage = 'Modeste'
+              alors: 3
+            - sinon: 5
+          note: "Coefficient Coup de pouce Chauffage pour une PAC qui remplace une chaudière au charbon, au fioul ou au gaz : × 5 pour les ménages très modestes, intermédiaires et supérieurs, × 3 pour les ménages modestes (précarité énergétique hors très modestes) depuis le 16/11/2026 (arrêté du 5 novembre 2026)."
+        plafond applicable:
+          valeur: aides . éligibilité . précarité énergétique
+          note: "Le volume bonifié avec forfait est plafonné pour les ménages très modestes et modestes (arrêté du 8 décembre 2026)."
+
     coup de pouce PAC air-eau:
       applicable si: aides . éligibilité . éligible coup de pouce
-      valeur: PAC air-eau indiv . aides . CEE * 5
+      valeur: aides . CEE . BAR-TH-171 PAC air-eau * aides . coup de pouce PAC . coefficient * aides . valeur CEE
       unité: €
+      note: "Coup de pouce Chauffage, formule cumulable avec MaPrimeRénov' : volume BAR-TH-171 × coefficient (5, ou 3 pour les ménages modestes). PAC agréées uniquement depuis le 01/09/2026."
 
+    coup de pouce PAC air-eau avec forfait:
+      applicable si: aides . éligibilité . éligible coup de pouce
+      variations:
+        - si: aides . CEE . BAR-TH-171 PAC air-eau = 0
+          alors: 0 €
+        - sinon: volume * aides . valeur CEE
+      unité: €
+      note: "Coup de pouce Chauffage renforcé, opérations engagées depuis le 11/12/2026 (arrêté du 8 décembre 2026, NOR ECOR2633054A) : volume BAR-TH-171 × coefficient + forfait. Non cumulable avec MaPrimeRénov' (aucune demande MaPrimeRénov' pour la PAC déposée avant le 01/01/2027)."
+      avec:
+        forfait:
+          variations:
+            - si: aides . éligibilité . précarité énergétique
+              alors: 358000
+            - si: aides . éligibilité . ressources du ménage = 'Intermédiaire'
+              alors: 690000
+            - sinon: 0
+          unité: kWh cumac
+        volume:
+          variations:
+            - si: aides . coup de pouce PAC . plafond applicable
+              alors:
+                le minimum de:
+                  - aides . CEE . BAR-TH-171 PAC air-eau * aides . coup de pouce PAC . coefficient + forfait
+                  - 800000
+            - sinon: aides . CEE . BAR-TH-171 PAC air-eau * aides . coup de pouce PAC . coefficient + forfait
+          unité: kWh cumac
+
+    coup de pouce PAC eau-eau:
+      applicable si: aides . éligibilité . éligible coup de pouce
+      valeur: aides . CEE . BAR-TH-172 PAC eau-eau * aides . coup de pouce PAC . coefficient * aides . valeur CEE
+      unité: €
+      note: "Coup de pouce Chauffage, formule cumulable avec MaPrimeRénov' : volume BAR-TH-172 × coefficient (5, ou 3 pour les ménages modestes). PAC agréées uniquement depuis le 01/09/2026."
+
+    coup de pouce PAC eau-eau avec forfait:
+      applicable si: aides . éligibilité . éligible coup de pouce
+      variations:
+        - si: aides . CEE . BAR-TH-172 PAC eau-eau = 0
+          alors: 0 €
+        - sinon: volume * aides . valeur CEE
+      unité: €
+      note: "Coup de pouce Chauffage renforcé, opérations engagées depuis le 11/12/2026 (arrêté du 8 décembre 2026, NOR ECOR2633054A) : volume BAR-TH-172 × coefficient + forfait. Non cumulable avec MaPrimeRénov' (aucune demande MaPrimeRénov' pour la PAC déposée avant le 01/01/2027)."
+      avec:
+        forfait:
+          variations:
+            - si: aides . éligibilité . ressources du ménage = 'Très modeste'
+              alors: 787000
+            - si: aides . éligibilité . ressources du ménage = 'Modeste'
+              alors: 644000
+            - si: aides . éligibilité . ressources du ménage = 'Intermédiaire'
+              alors: 828000
+            - sinon: 0
+          unité: kWh cumac
+        volume:
+          variations:
+            - si: aides . coup de pouce PAC . plafond applicable
+              alors:
+                le minimum de:
+                  - aides . CEE . BAR-TH-172 PAC eau-eau * aides . coup de pouce PAC . coefficient + forfait
+                  - 1215000
+            - sinon: aides . CEE . BAR-TH-172 PAC eau-eau * aides . coup de pouce PAC . coefficient + forfait
+          unité: kWh cumac
 
     tertiaire:
       avec:
