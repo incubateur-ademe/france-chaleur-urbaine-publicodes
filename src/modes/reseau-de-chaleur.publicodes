@@ -18,7 +18,7 @@ réseau de chaleur:
         durée sous station:
           valeur: 20
           unité: an
-          note: "Source : fiches CEE BAT-TH-127 et BAR-TH-137 (raccordement à un réseau de chaleur), durée de vie conventionnelle 30 ans — BAT-TH-127 publiée au JO du 27 novembre 2026, texte 22 — https://aida.ineris.fr/sites/default/files/2026-12/BAT-TH-127%2Bannexes_20261120.pdf"
+          note: "Source : ADEME, Coûts des EnR&R en France, édition 2026 (sous-jacents LCOE production de chaleur), §10 Réseaux de chaleur : durée de vie des sous-stations 20 ans (échanges avec des experts de la filière)."
         conso auxiliaire ECS:
           valeur: 99%
           unité: '%'
