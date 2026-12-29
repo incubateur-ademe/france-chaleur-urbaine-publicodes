@@ -9,9 +9,9 @@ facteurs CO2:
       unité: kgCO2e/kWh PCI
       note: "Source : Base Empreinte 2023 — https://base-empreinte.ademe.fr/"
     gaz chaudière:
-      formule: 0.243
-      unité: kgCO2e/kWh
-      note: "Source : Base Empreinte 2023 — https://base-empreinte.ademe.fr/"
+      formule: 0.239
+      unité: kgCO2e/kWh PCI
+      note: "Source : ADEME, Base Carbone v23.6 (données ouvertes du 3 juillet 2025), gaz naturel 2022, mix moyen, consommation, France continentale, ACV : 0,239 kgCO2e/kWh PCI (identifiant 37132). L'ancienne valeur 0,243 correspond à la série Europe — https://base-empreinte.ademe.fr/"
     fioul chaudière:
       formule: 0.314
       unité: kgCO2e/kWh

@@ -16,7 +16,7 @@ réseau de chaleur:
           unité: an
           note : durée d'amortissement du raccordement de la sous-station au bâtiment
         durée sous station:
-          valeur: 30
+          valeur: 20
           unité: an
           note: "Source : fiches CEE BAT-TH-127 et BAR-TH-137 (raccordement à un réseau de chaleur), durée de vie conventionnelle 30 ans — BAT-TH-127 publiée au JO du 27 novembre 2026, texte 22 — https://aida.ineris.fr/sites/default/files/2026-12/BAT-TH-127%2Bannexes_20261120.pdf"
         conso auxiliaire ECS:
